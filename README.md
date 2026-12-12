@@ -2,11 +2,13 @@
 
 A full-screen map of motorcycle parking in Norwich, UK: https://aioue.net/motorcycle-parking-norwich/
 
-Tap a spot to see its details, how to get there, and how to fix it. The box under the title lists the spots in the part of the map you are looking at, with their spaces and cost.
+Tap a spot to see its details, how to get there, and how to fix it. The box under the title lists the places in the part of the map you are looking at, with their spaces and cost, and a key to the two kinds of marker.
+
+The map shows two kinds of place: motorcycle parking spots (round blue markers with the number of spaces, and a small motorcycle icon in the list), and car parks where OpenStreetMap says motorcycles may park (orange rounded squares with a P). Car parks are shared with cars, so the list says "shared" instead of a number of spaces.
 
 ## Where the data comes from
 
-The data comes from [OpenStreetMap](https://www.openstreetmap.org), a free map that anyone can edit. Every spot on this map is a place that someone has tagged `amenity=motorcycle_parking` in OpenStreetMap.
+The data comes from [OpenStreetMap](https://www.openstreetmap.org), a free map that anyone can edit. Every motorcycle spot on this map is a place that someone has tagged `amenity=motorcycle_parking` in OpenStreetMap. Every car park on it is tagged `amenity=parking` and `motorcycle=yes`. Where motorcycles park free in a car park that cars pay for, it also has `charge:motorcycle=0 GBP`, and the map shows "Free" for it.
 
 The page shows a copy of the OpenStreetMap data that is stored in this repository (`data/parking.geojson`). The line under the title gives the date of the data.
 
@@ -27,7 +29,8 @@ Map data is © OpenStreetMap contributors, available under the [Open Database Li
    - Cost: `fee=yes` or `fee=no`
    - Anything else a rider should know: `note`
    - Name of the car park or street, if it has one: `name`
-5. Press "Save". Write a short comment, for example "Added motorcycle parking outside the library".
+5. To add a car park where motorcycles may park, tag the car park itself (usually an area, `amenity=parking`) with `motorcycle=yes`. If motorcycles park free while cars pay, add `charge:motorcycle=0 GBP` and keep `fee=yes` for the cars. If motorcycles pay, use `charge:motorcycle=` with the price. Leave `capacity` as the number of car spaces: the map does not show it as motorcycle spaces. Do not add a separate motorcycle parking spot unless there are marked motorcycle bays.
+6. Press "Save". Write a short comment, for example "Added motorcycle parking outside the library".
 
 The StreetComplete app for Android is an easy way to add details such as capacity while you are out. It is a real OpenStreetMap app and it asks simple questions about places near you.
 
@@ -48,9 +51,23 @@ Step 4 is required. The page no longer asks for live data, so until the workflow
 
 To map something else, change `tagFilter` in `config.js`. For example, `["amenity"="bicycle_parking"]` shows bicycle parking.
 
+`carParkFilter` is a second, optional filter for places that are not made for the main thing but allow it (here: car parks that allow motorcycles). It has the same syntax as `tagFilter`, and its places get the orange "P" marker, a "shared" label in the Spaces column and a legend. An object that matches both filters counts as a `tagFilter` place. Set `carParkFilter: null` to show only `tagFilter` places (the legend and the list's motorcycle icon are then hidden). If you map something other than motorcycle parking, set it to `null` and change the wording in `index.html`. Changing either filter makes the next refresh replace the saved copy, even with an empty answer.
+
 If you do not want to fork anything, open this link and change `Norwich` at the end to your city. Use `+` for spaces, for example `Milton+Keynes`.
 
 https://overpass-turbo.eu/?R&w=amenity=motorcycle_parking+in+Norwich
+
+That finds the motorcycle spots only. For the car parks too, paste this into the Query box on the page and click "Run" (the first line is the same place):
+
+```
+[out:json][timeout:25];
+{{geocodeArea:Norwich}}->.searchArea;
+(
+  nwr["amenity"="motorcycle_parking"](area.searchArea);
+  nwr["amenity"="parking"]["motorcycle"="yes"](area.searchArea);
+);
+out geom;
+```
 
 The map shows the results straight away. Click "Run" to load them again after you move the map.
 
@@ -59,9 +76,9 @@ The map shows the results straight away. Click "Run" to load them again after yo
 - `index.html`, `style.css`: the page.
 - `app.js`: loads `data/parking.geojson` and draws the map, markers, popups, the title box, the list of places in view and the location button.
 - `config.js`: the settings. The only file a forker needs to change.
-- `overpass.js`: used only by the script. Builds the Overpass query, tries the servers from `config.js` one at a time, ignores answers that are not JSON, and converts the result to GeoJSON.
+- `overpass.js`: used only by the script. Builds the Overpass query (one block per filter, joined as a union), tries the servers from `config.js` one at a time, ignores answers that are not JSON, and converts the result to GeoJSON, giving each place a `kind` (`motorcycle_parking` or `car_park`).
 - `scripts/fetch-data.mjs`: saves the data to `data/parking.geojson`. Needs Node 20 or newer and no packages. It refuses to replace a non-empty saved copy with zero results for the same place. It rewrites the file when the spots change, and at least once a week.
-- `scripts/from-extract.mjs`: the fallback when every Overpass server is down. Downloads the Geofabrik file and reads it with `osmium-tool`, which the workflow installs only when needed. It gives the same data in the same shape as `overpass.js`.
+- `scripts/from-extract.mjs`: the fallback when every Overpass server is down. Downloads the Geofabrik file and reads it with `osmium-tool`, which the workflow installs only when needed. It gives the same data in the same shape as `overpass.js`, with every filter passed to osmium and a place kept if it matches any of them.
 - `tests/from-extract.test.mjs`: checks the pure parts of `from-extract.mjs`. Run it with `node tests/from-extract.test.mjs`. It needs no packages and no osmium.
 - `data/parking.geojson`: the saved copy that the page shows.
 - `vendor/leaflet/`: Leaflet 1.9.4, the map library, kept here so the page does not depend on a third-party host.
@@ -77,4 +94,4 @@ Then open http://localhost:8000. Opening `index.html` directly from disk does no
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). Leaflet has its own licence in `vendor/leaflet/LICENSE`. `assets/osm-favicon-32.png` is the OpenStreetMap logo, a trademark of the OpenStreetMap Foundation, used only to link to OpenStreetMap. The map data is not MIT. It is © OpenStreetMap contributors and available under the ODbL.
+The code is under the [MIT licence](LICENSE). Leaflet has its own licence in `vendor/leaflet/LICENSE`. The GitHub mark in the title box is from [Primer Octicons](https://primer.style/octicons/) (MIT), and the small motorcycle icon in the list is the "motorbike" icon from [Tabler Icons](https://tabler.io/icons) (MIT, Copyright (c) 2020-2026 Paweł Kuna). `assets/osm-favicon-32.png` is the OpenStreetMap logo, a trademark of the OpenStreetMap Foundation, used only to link to OpenStreetMap. The map data is not MIT. It is © OpenStreetMap contributors and available under the ODbL.

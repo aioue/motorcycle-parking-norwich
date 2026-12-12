@@ -46,18 +46,35 @@ function yesNo(v) {
   return v;
 }
 
+// Features saved before "kind" existed are motorcycle parking.
+const isCarPark = (f) => f.properties.kind === "car_park";
+
+// charge:motorcycle is what a motorcycle pays, which can differ from fee (what cars pay).
+// Zero in any form ("0", "0 GBP", "0.00 GBP") is free; any other value is a charge.
+function motorcycleCharge(tags) {
+  const c = tags["charge:motorcycle"];
+  if (c == null || String(c).trim() === "") return null;
+  return /^\s*0+(?:[.,]0+)?\s*(?:[A-Za-z]{3})?\s*$/.test(c) ? "free" : "paid";
+}
+
 function popupFor(feature) {
   const p = feature.properties;
   const t = p.tags || {};
+  const carPark = isCarPark(feature);
   const box = el("div");
-  box.appendChild(el("h2", t.name || "Motorcycle parking"));
+  box.appendChild(el("h2", t.name || (carPark ? "Car park" : "Motorcycle parking")));
   const line = (text) => box.appendChild(el("p", text));
-  if (t.capacity) line(`Spaces: ${t.capacity}`);
+  if (carPark) line("Car park \u2014 motorcycles allowed, shared with cars");
+  if (t.capacity) line(carPark ? `Car spaces: ${t.capacity}` : `Spaces: ${t.capacity}`);
   if (t.covered) line(`Covered: ${yesNo(t.covered)}`);
   else if (t.shelter) line(`Covered: ${yesNo(t.shelter)}`);
-  if (t.fee === "no") line("Free");
+  const moto = motorcycleCharge(t);
+  if (moto === "free") line(t.fee === "yes" ? "Free for motorcycles (cars pay)" : "Free for motorcycles");
+  else if (moto === "paid") line(`Motorcycles pay: ${t["charge:motorcycle"]}`);
+  else if (t.fee === "no") line("Free");
   else if (t.fee === "yes") line("Fee: yes" + (t.charge ? ` (${t.charge})` : ""));
   else if (t.fee) line(`Fee: ${t.fee}`);
+  else if (carPark) line("Cost for motorcycles: not recorded");
   if (t.motorcycle_parking) line(`Stands/rails: ${t.motorcycle_parking.replace(/_/g, " ")}`);
   if (t.access && t.access !== "yes") line(`Access: ${t.access}`);
   if (t.note) line(`Note: ${t.note}`);
@@ -80,19 +97,22 @@ function buildLayer(geojson) {
     const [lon, lat] = f.properties.center;
     const popup = () => popupFor(f);
     if (f.geometry.type !== "Point") {
-      L.geoJSON(f, { style: { color: "#0b3d91", weight: 3, fillOpacity: 0.2 } })
+      L.geoJSON(f, { style: { color: isCarPark(f) ? "#b4540a" : "#0b3d91", weight: 3, fillOpacity: 0.2 } })
         .bindPopup(popup)
         .addTo(group);
     }
-    const label = f.properties.tags.capacity || "P";
+    // Motorcycle parking: round, shows the number of spaces. Car park: rounded square with a P,
+    // because its capacity counts cars, not motorcycles.
+    const carPark = isCarPark(f);
+    const label = carPark ? "P" : f.properties.tags.capacity || "P";
     const icon = L.divIcon({
       className: "",
-      html: `<div class="pin">${String(label).replace(/[^0-9A-Za-z]/g, "").slice(0, 3) || "P"}</div>`,
+      html: `<div class="pin${carPark ? " car-park" : ""}">${String(label).replace(/[^0-9A-Za-z]/g, "").slice(0, 3) || "P"}</div>`,
       iconSize: [30, 30],
       iconAnchor: [15, 15],
       popupAnchor: [0, -15],
     });
-    const marker = L.marker([lat, lon], { icon, title: f.properties.tags.name || "Motorcycle parking" })
+    const marker = L.marker([lat, lon], { icon, title: f.properties.tags.name || (carPark ? "Car park" : "Motorcycle parking") })
       .bindPopup(popup)
       .addTo(group);
     markers.set(f, marker);
@@ -131,16 +151,23 @@ function setListOpen(open) {
   listToggle.setAttribute("aria-expanded", String(open));
   updateList();
 }
+document.getElementById("legend").hidden = !config.carParkFilter;
 listToggle.addEventListener("click", () => setListOpen(!listOpen));
 L.DomEvent.disableClickPropagation(listEl);
 L.DomEvent.disableScrollPropagation(listEl);
 
-// OSM fee tag: fee=no is free, fee=yes (or a price) is paid; no tag means nobody recorded it.
+// charge:motorcycle first (zero is free, anything else is paid), then the OSM fee tag:
+// fee=no is free, fee=yes (or a price) is paid; no tag means nobody recorded it.
 function costOf(tags) {
+  const moto = motorcycleCharge(tags);
+  if (moto) return moto === "free" ? "Free" : "Paid";
   if (tags.fee === "no") return "Free";
   if (tags.fee) return "Paid";
   return null;
 }
+
+// Tabler Icons "motorbike" (outline, MIT licence, https://tabler.io/icons). A fixed string, not map data.
+const MOTORBIKE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M16 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M7.5 14h5l4 -4h-10.5m1.5 4l4 -4"/><path d="M13 6h2l1.5 3l2 4"/></svg>';
 
 function cell(row, text, title) {
   const td = el("td", text ?? "?");
@@ -185,7 +212,19 @@ function updateList() {
       btn.classList.add("unknown");
       btn.title = "No name in OpenStreetMap";
     }
-    cell(row, t.capacity || null, "Number of spaces not recorded");
+    // Motorcycle icon after the name of places made for motorcycles. Only when car parks are
+    // shown too: without them every row would carry it and it would say nothing.
+    if (config.carParkFilter && !isCarPark(f)) {
+      // Inside the button so it flows after the last word of a long name instead of taking a
+      // line of its own.
+      btn.appendChild(el("span", null, { class: "moto", title: "Motorcycle parking", role: "img", "aria-label": "Motorcycle parking" })).innerHTML = MOTORBIKE_ICON;
+    }
+    if (isCarPark(f)) {
+      // The car capacity must not read as motorcycle spaces.
+      row.appendChild(el("td", "shared", { class: "shared", title: "Shared with cars" }));
+    } else {
+      cell(row, t.capacity || null, "Number of spaces not recorded");
+    }
     cell(row, costOf(t), "Cost not recorded");
     const open = () => {
       if (narrow.matches) setListOpen(false);

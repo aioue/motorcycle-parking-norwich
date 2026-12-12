@@ -10,7 +10,9 @@ import {
   convertFeature,
   convertFeatures,
   findBoundary,
+  osmiumExpressions,
 } from "../scripts/from-extract.mjs";
+import { buildQuery, filterKey, toGeoJSON } from "../overpass.js";
 
 let n = 0;
 const test = (name, fn) => {
@@ -80,6 +82,7 @@ const boundaryFc = {
   ],
 };
 const tag = { amenity: "motorcycle_parking" };
+const MOTO_FILTER = { kind: "motorcycle_parking", conditions: parseTagFilter('["amenity"="motorcycle_parking"]') };
 const hits = [
   { type: "Feature", properties: { "@type": "node", "@id": 20, ...tag, capacity: "6" }, geometry: { type: "Point", coordinates: [1, 2] } },
   { type: "Feature", properties: { "@type": "node", "@id": 10, ...tag }, geometry: { type: "Point", coordinates: [3, 3] } },
@@ -123,11 +126,72 @@ test("convertFeature: same shape as overpass.js", () => {
   assert.deepEqual(way.properties.center, [3, 3]);
 });
 test("convertFeatures: filters, drops duplicates, sorts", () => {
-  const out = convertFeatures(hits, findBoundary(boundaryFc, 172506), parseTagFilter('["amenity"="motorcycle_parking"]'));
+  const out = convertFeatures(hits, findBoundary(boundaryFc, 172506), [MOTO_FILTER]);
   assert.deepEqual(
     out.map((f) => `${f.properties.osm_type}/${f.properties.osm_id}/${f.geometry.type}`),
     ["node/10/Point", "node/20/Point", "way/30/LineString", "way/31/Polygon", "relation/40/Point"],
   );
+});
+
+// ---- Several filters (tagFilter plus carParkFilter) ----
+const CAR_PARK = '["amenity"="parking"]["motorcycle"="yes"]';
+const config2 = { relationId: 172506, tagFilter: '["amenity"="motorcycle_parking"]', carParkFilter: CAR_PARK };
+const filters2 = [
+  MOTO_FILTER,
+  { kind: "car_park", conditions: parseTagFilter(CAR_PARK) },
+];
+const mixed = [
+  ...hits,
+  { type: "Feature", properties: { "@type": "way", "@id": 50, amenity: "parking", motorcycle: "yes", "charge:motorcycle": "0 GBP" }, geometry: { type: "MultiPolygon", coordinates: [[square(5, 1, 6, 2)]] } },
+  { type: "Feature", properties: { "@type": "way", "@id": 51, amenity: "parking" }, geometry: { type: "MultiPolygon", coordinates: [[square(5, 3, 6, 4)]] } }, // no motorcycle=yes
+  { type: "Feature", properties: { "@type": "way", "@id": 52, amenity: "parking", motorcycle: "yes" }, geometry: { type: "MultiPolygon", coordinates: [[square(60, 60, 61, 61)]] } }, // outside
+  { type: "Feature", properties: { "@type": "node", "@id": 53, amenity: "motorcycle_parking", motorcycle: "yes" }, geometry: { type: "Point", coordinates: [2, 3] } }, // matches both: moto wins
+];
+test("osmiumExpressions: one per filter, no repeats", () => {
+  assert.deepEqual(osmiumExpressions(filters2), ["nwr/amenity=motorcycle_parking", "nwr/amenity=parking"]);
+  assert.deepEqual(osmiumExpressions([MOTO_FILTER, MOTO_FILTER]), ["nwr/amenity=motorcycle_parking"]);
+});
+test("convertFeatures: keeps a feature matching ANY filter and sets kind", () => {
+  const out = convertFeatures(mixed, findBoundary(boundaryFc, 172506), filters2);
+  const ids = out.map((f) => `${f.properties.osm_type}/${f.properties.osm_id}/${f.properties.kind}`);
+  assert.ok(ids.includes("way/50/car_park"));
+  assert.ok(ids.includes("node/53/motorcycle_parking"));
+  assert.ok(ids.includes("node/10/motorcycle_parking"));
+  assert.ok(!ids.some((i) => i.startsWith("way/51/") || i.startsWith("way/52/")));
+  assert.equal(out.length, 7); // the 5 motorcycle spots, the car park and the both-tags node
+  // With only the motorcycle filter the car park is not kept.
+  const only = convertFeatures(mixed, findBoundary(boundaryFc, 172506), [MOTO_FILTER]);
+  assert.ok(!only.some((f) => f.properties.osm_id === 50));
+});
+test("buildQuery: one filter is the plain query, two make a union", () => {
+  const one = buildQuery({ relationId: 172506, tagFilter: '["amenity"="motorcycle_parking"]' });
+  assert.match(one, /^nwr\["amenity"="motorcycle_parking"\]\(area\.searchArea\);$/m);
+  assert.ok(!one.includes("(\n"));
+  const two = buildQuery(config2);
+  assert.ok(two.includes(`(\n  nwr["amenity"="motorcycle_parking"](area.searchArea);\n  nwr${CAR_PARK}(area.searchArea);\n);\nout geom;`));
+});
+test("filterKey: unchanged without carParkFilter, different with it", () => {
+  assert.equal(filterKey({ tagFilter: '["a"="b"]' }), '["a"="b"]');
+  assert.notEqual(filterKey(config2), filterKey({ ...config2, carParkFilter: undefined }));
+  assert.notEqual(filterKey(config2), filterKey({ ...config2, carParkFilter: '["amenity"="parking"]' }));
+  assert.equal(filterKey(config2), filterKey({ ...config2 }));
+});
+test("toGeoJSON: kind from the filters; closed way car park gets a bounds centre", () => {
+  const json = {
+    elements: [
+      { type: "node", id: 1, lat: 52.6, lon: 1.3, tags: { amenity: "motorcycle_parking" } },
+      {
+        type: "way", id: 2, tags: { amenity: "parking", motorcycle: "yes" },
+        bounds: { minlat: 52.0, maxlat: 52.2, minlon: 1.0, maxlon: 1.2 },
+        geometry: [{ lat: 52.0, lon: 1.0 }, { lat: 52.0, lon: 1.2 }, { lat: 52.2, lon: 1.2 }, { lat: 52.0, lon: 1.0 }],
+      },
+    ],
+  };
+  const g = toGeoJSON(json, config2);
+  assert.deepEqual(g.features.map((f) => f.properties.kind), ["motorcycle_parking", "car_park"]);
+  assert.equal(g.features[1].geometry.type, "Polygon");
+  assert.ok(Math.abs(g.features[1].properties.center[0] - 1.1) < 1e-9);
+  assert.equal(toGeoJSON(json).features[1].properties.kind, "motorcycle_parking"); // no config: default
 });
 
 console.log(`${n} tests passed`);

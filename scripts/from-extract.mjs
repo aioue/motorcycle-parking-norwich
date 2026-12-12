@@ -28,38 +28,21 @@
 //   6. osmium fileinfo -j <pbf>: the file header has option.osmosis_replication_timestamp,
 //        the time of the newest data in the file (osmium-fileinfo, variable list).
 //
-// Only the first condition of config.tagFilter goes to osmium (its filter has no AND).
-// The other conditions are checked here in JS. Only features whose centre is inside the
+// Only the first condition of each filter (config.tagFilter, config.carParkFilter) goes to
+// osmium (its filter has no AND). tags-filter keeps objects matching any expression, and the
+// full conditions of every filter are checked here in JS: a feature is kept if it matches
+// ANY filter, and gets the kind of the first one it matches. Only features whose centre is inside the
 // border are kept. The result has the same shape as overpass.js gives.
 import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { sortFeatures } from "../overpass.js";
+import { sortFeatures, filtersOf, parseTagFilter, matchesTags, kindOf } from "../overpass.js";
+
+// The tag filter parser lives in overpass.js (it also sorts features into kinds there).
+export { parseTagFilter, matchesTags };
 
 // ---- Tag filter ----
-
-// Reads Overpass tag filter syntax: ["k"="v"], ["k"!="v"], ["k"], [!"k"].
-// Throws on anything else (for example regular expressions) instead of guessing.
-export function parseTagFilter(text) {
-  const re = /\s*\[\s*(!)?\s*"([^"]+)"\s*(?:(!?=)\s*"([^"]*)")?\s*\]/y;
-  const conditions = [];
-  let pos = 0;
-  const s = String(text).trim();
-  while (pos < s.length) {
-    re.lastIndex = pos;
-    const m = re.exec(s);
-    if (!m) throw new Error(`Cannot read tagFilter near: ${s.slice(pos, pos + 30)}`);
-    const [, bang, key, op, value] = m;
-    if (bang && op) throw new Error(`Cannot read tagFilter condition: ${m[0]}`);
-    if (bang) conditions.push({ key, op: "missing" });
-    else if (!op) conditions.push({ key, op: "has" });
-    else conditions.push({ key, op: op === "=" ? "eq" : "ne", value });
-    pos = re.lastIndex;
-  }
-  if (conditions.length === 0) throw new Error("tagFilter has no conditions");
-  return conditions;
-}
 
 // osmium's filter has no AND and no "tag is missing", so it gets the first condition that
 // asks for a tag to be there. osmium cannot escape , * or = in keys and values.
@@ -70,16 +53,6 @@ export function osmiumExpression(conditions) {
     if (/[,*=]/.test(part)) throw new Error(`osmium cannot filter on "${part}" (has , * or =)`);
   }
   return c.op === "has" ? `nwr/${c.key}` : `nwr/${c.key}=${c.value}`;
-}
-
-export function matchesTags(tags, conditions) {
-  return conditions.every((c) => {
-    const has = Object.hasOwn(tags, c.key);
-    if (c.op === "has") return has;
-    if (c.op === "missing") return !has;
-    if (c.op === "eq") return has && tags[c.key] === c.value;
-    return !has || tags[c.key] !== c.value; // ne: Overpass also matches objects without the key
-  });
 }
 
 // ---- Geometry ----
@@ -149,13 +122,21 @@ export function convertFeature(f) {
   return { type: "Feature", properties, geometry };
 }
 
+// The osmium expressions for several filters, without repeats.
+export function osmiumExpressions(filters) {
+  return [...new Set(filters.map((f) => osmiumExpression(f.conditions)))];
+}
+
 // features: the GeoJSON features from osmium export. boundary: Polygon or MultiPolygon.
-export function convertFeatures(features, boundary, conditions) {
+// filters: [{ kind, conditions }]. A feature must match at least one; it gets that kind.
+export function convertFeatures(features, boundary, filters) {
   const byKey = new Map();
   for (const f of features) {
     const out = convertFeature(f);
     if (!out) continue;
-    if (!matchesTags(out.properties.tags, conditions)) continue;
+    const kind = kindOf(out.properties.tags, filters);
+    if (!kind) continue;
+    out.properties.kind = kind;
     if (!pointInPolygon(out.properties.center, boundary)) continue;
     // A way can come out twice (area and linestring). Keep the area.
     const key = out.properties.osm_type + "/" + out.properties.osm_id;
@@ -199,8 +180,8 @@ export function osmiumAvailable() {
 export async function fetchFromExtract(config, { log = () => {}, userAgent = "osm-parking-map" } = {}) {
   const url = config.extract?.url;
   if (!url) throw new Error("config.extract.url is not set");
-  const conditions = parseTagFilter(config.tagFilter);
-  const expression = osmiumExpression(conditions);
+  const filters = filtersOf(config).map((f) => ({ kind: f.kind, conditions: parseTagFilter(f.filter) }));
+  const expressions = osmiumExpressions(filters);
   const dir = await mkdtemp(join(tmpdir(), "osm-extract-"));
   try {
     const pbf = join(dir, "extract.osm.pbf");
@@ -220,7 +201,7 @@ export async function fetchFromExtract(config, { log = () => {}, userAgent = "os
     run("osmium", ["export", "--no-progress", boundaryPbf, "-f", "geojson", "-c", exportConfig, "-o", boundaryJson], log);
     const boundary = findBoundary(JSON.parse(await readFile(boundaryJson, "utf8")), config.relationId);
 
-    run("osmium", ["tags-filter", "--no-progress", pbf, expression, "-o", hitsPbf], log);
+    run("osmium", ["tags-filter", "--no-progress", pbf, ...expressions, "-o", hitsPbf], log);
     run(
       "osmium",
       ["export", "--no-progress", "-e", hitsPbf, "-f", "geojsonseq", "-x", "print_record_separator=false", "-c", exportConfig, "-o", hitsSeq],
@@ -230,7 +211,7 @@ export async function fetchFromExtract(config, { log = () => {}, userAgent = "os
     const features = convertFeatures(
       lines.filter(Boolean).map((l) => JSON.parse(l)),
       boundary,
-      conditions,
+      filters,
     );
 
     let osm_timestamp = null;

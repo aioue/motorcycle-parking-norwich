@@ -12,7 +12,7 @@
 //
 // Guard: a server that answers with zero results is often broken, not right. So an empty
 // answer never replaces a saved copy that has features, as long as the saved copy is for
-// the same place and the same filter. If config.js was changed to another place or filter
+// the same place and the same filter (tagFilter plus carParkFilter, compared as one string). If config.js was changed to another place or filter
 // (a fork), the saved copy is for something else and is replaced even by an empty answer.
 //
 // The hourly workflow also needs a commit about once a week: the page shows the date of the
@@ -21,7 +21,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { fetchGeoJSON } from "../overpass.js";
+import { fetchGeoJSON, filterKey } from "../overpass.js";
 import { fetchFromExtract, osmiumAvailable } from "./from-extract.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -83,7 +83,7 @@ console.log(
   if (missing.length || extra.length) console.log(`Not in this result: ${missing.join(" ") || "none"}. New in this result: ${extra.join(" ") || "none"}`);
 }
 const sameArea =
-  existing && existing.relation_id === config.relationId && existing.tag_filter === config.tagFilter;
+  existing && existing.relation_id === config.relationId && existing.tag_filter === filterKey(config);
 if (geojson.features.length === 0 && existing && existing.features?.length > 0 && sameArea) {
   console.error(
     `Refusing to overwrite ${existing.features.length} saved features with zero from ${endpoint}. ` +
@@ -116,7 +116,7 @@ if (sameArea && !stale && JSON.stringify(existing.features) === JSON.stringify(g
 const out = {
   type: "FeatureCollection",
   relation_id: config.relationId,
-  tag_filter: config.tagFilter,
+  tag_filter: filterKey(config), // tagFilter, then " + carParkFilter" when set
   osm_timestamp: geojson.osm_timestamp,
   source, // "overpass" or "extract". The page does not care which.
   source_url: endpoint,

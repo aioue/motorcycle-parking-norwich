@@ -63,7 +63,24 @@ body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; 
   color: #0b5cad; text-decoration: underline; text-underline-offset: 2px;
 }
 #list .unknown, #list button.name.unknown { color: #888; }
-#list.collapsed #list-scroll { display: none; }
+#list.collapsed #list-scroll, #list.collapsed #legend { display: none; }
+#list .moto { display: inline-block; vertical-align: -2px; margin-left: 5px; color: #0b3d91; }
+#list .moto svg { width: 14px; height: 14px; }
+#list td.shared { cursor: pointer; color: #555; }
+
+/* Marker key under the list table. */
+#legend {
+  display: flex; flex-direction: column; gap: 3px; padding: 6px 10px;
+  border-top: 1px solid #e3e3e3; font-size: 12px; color: #333;
+}
+#legend[hidden] { display: none; }
+#legend span { display: flex; align-items: center; gap: 6px; }
+.key {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%;
+  background: #0b3d91; color: #fff; font: 700 10px/1 system-ui, sans-serif; font-style: normal;
+}
+.key-car { border-radius: 4px; background: #b4540a; }
 #card a, #info a, .leaflet-popup-content a { color: #0b5cad; }
 
 /* Extra info from config.js. A <details> box: open on wide screens, folded on phones. */
@@ -80,6 +97,11 @@ body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; 
   font: 700 13px/1 system-ui, sans-serif;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
+
+/* Car park: a rounded square in orange (not blue), so it cannot be mistaken for a motorcycle
+   spot. White "P" because the car capacity says nothing about motorcycle spaces. Orange #b4540a
+   on white text gives contrast 5.0:1. */
+.pin.car-park { border-radius: 7px; background: #b4540a; }
 
 .leaflet-popup-content { margin: 10px 14px; font-size: 14px; }
 .leaflet-popup-content h2 { margin: 0 0 4px; font-size: 16px; }

@@ -12,13 +12,67 @@ export function areaId(relationId) {
   return 3600000000 + Number(relationId);
 }
 
+// The filters config.js asks for, in priority order: motorcycle parking first, so an object
+// that matches both is kept as motorcycle parking. kind ends up in each feature's properties.
+export function filtersOf(config) {
+  const out = [{ kind: "motorcycle_parking", filter: config.tagFilter }];
+  if (config.carParkFilter) out.push({ kind: "car_park", filter: config.carParkFilter });
+  return out;
+}
+
+// What scripts/fetch-data.mjs stores as tag_filter and compares to decide whether the saved
+// copy is for the same filter. With no carParkFilter it is exactly tagFilter, so a copy saved
+// before carParkFilter existed still counts as the same filter. Adding, removing or changing
+// carParkFilter changes the string, so the next run replaces the copy even with an empty answer.
+export function filterKey(config) {
+  return filtersOf(config).map((f) => f.filter).join(" + ");
+}
+
+// Reads Overpass tag filter syntax: ["k"="v"], ["k"!="v"], ["k"], [!"k"].
+// Throws on anything else (for example regular expressions) instead of guessing.
+export function parseTagFilter(text) {
+  const re = /\s*\[\s*(!)?\s*"([^"]+)"\s*(?:(!?=)\s*"([^"]*)")?\s*\]/y;
+  const conditions = [];
+  let pos = 0;
+  const s = String(text).trim();
+  while (pos < s.length) {
+    re.lastIndex = pos;
+    const m = re.exec(s);
+    if (!m) throw new Error(`Cannot read tag filter near: ${s.slice(pos, pos + 30)}`);
+    const [, bang, key, op, value] = m;
+    if (bang && op) throw new Error(`Cannot read tag filter condition: ${m[0]}`);
+    if (bang) conditions.push({ key, op: "missing" });
+    else if (!op) conditions.push({ key, op: "has" });
+    else conditions.push({ key, op: op === "=" ? "eq" : "ne", value });
+    pos = re.lastIndex;
+  }
+  if (conditions.length === 0) throw new Error("tag filter has no conditions");
+  return conditions;
+}
+
+export function matchesTags(tags, conditions) {
+  return conditions.every((c) => {
+    const has = Object.hasOwn(tags, c.key);
+    if (c.op === "has") return has;
+    if (c.op === "missing") return !has;
+    if (c.op === "eq") return has && tags[c.key] === c.value;
+    return !has || tags[c.key] !== c.value; // ne: Overpass also matches objects without the key
+  });
+}
+
+// filters: [{ kind, conditions }]. The kind of the first filter the tags match, or null.
+export function kindOf(tags, filters) {
+  return filters.find((f) => matchesTags(tags, f.conditions))?.kind ?? null;
+}
+
+// One filter gives the plain query. Several give a union: Overpass runs every line in the
+// brackets and returns the objects of all of them once. "out geom" gives ways and relations
+// their bounds, which is where the centre of a car park (mostly a closed way) comes from.
 export function buildQuery(config) {
-  return (
-    `[out:json][timeout:25];\n` +
-    `area(${areaId(config.relationId)})->.searchArea;\n` +
-    `nwr${config.tagFilter}(area.searchArea);\n` +
-    `out geom;`
-  );
+  const filters = filtersOf(config);
+  const head = `[out:json][timeout:25];\narea(${areaId(config.relationId)})->.searchArea;\n`;
+  if (filters.length === 1) return head + `nwr${filters[0].filter}(area.searchArea);\nout geom;`;
+  return head + `(\n${filters.map((f) => `  nwr${f.filter}(area.searchArea);\n`).join("")});\nout geom;`;
 }
 
 async function fetchOne(endpoint, query, timeoutMs, extraHeaders) {
@@ -69,7 +123,7 @@ export async function fetchGeoJSON(
   for (const endpoint of endpoints) {
     try {
       const json = await fetchOne(endpoint, query, timeoutMs, headers);
-      const geojson = toGeoJSON(json);
+      const geojson = toGeoJSON(json, config);
       if (geojson.features.length > 0) return { geojson, endpoint };
       log(`${endpoint}: zero results, trying the next one`);
       empty ||= { geojson, endpoint };
@@ -134,8 +188,16 @@ export function sortFeatures(features) {
   );
 }
 
-export function toGeoJSON(json) {
+// config (optional) decides each feature's kind from its tags. Without it every feature is
+// "motorcycle_parking". A feature that matches no filter (cannot happen with a correct
+// query) is also given the first kind.
+export function toGeoJSON(json, config) {
+  const filters = filtersOf(config || { tagFilter: "" }).map((f) => ({
+    kind: f.kind,
+    conditions: f.filter ? parseTagFilter(f.filter) : [],
+  }));
   const features = sortFeatures((json.elements || []).map(elementToFeature).filter(Boolean));
+  for (const f of features) f.properties.kind = kindOf(f.properties.tags, filters) || filters[0].kind;
   return {
     type: "FeatureCollection",
     osm_timestamp: (json.osm3s && json.osm3s.timestamp_osm_base) || null,

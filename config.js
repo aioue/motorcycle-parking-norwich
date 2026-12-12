@@ -18,6 +18,14 @@ export default {
   // Several conditions can follow each other: ["amenity"="cafe"]["outdoor_seating"="yes"]
   tagFilter: '["amenity"="motorcycle_parking"]',
 
+  // Optional second filter: places that are not made for motorcycles but let them park, shown
+  // with their own marker and a "shared" label in the list. Here: car parks tagged
+  // motorcycle=yes (cars pay; motorcycles often park free, tagged charge:motorcycle=0 GBP).
+  // Same syntax as tagFilter. An object matching both filters counts as motorcycle parking.
+  // Set it to null to show only tagFilter. The marker colours, "P" and the motorcycle icon
+  // in the list are for this car park case; the list legend appears only when this is set.
+  carParkFilter: '["amenity"="parking"]["motorcycle"="yes"]',
+
   // Overpass servers, tried one after another (never at the same time: the public
   // servers ask for one connection per client). Only scripts/fetch-data.mjs uses them.
   // The page reads the saved copy and never calls Overpass, because the people who run
