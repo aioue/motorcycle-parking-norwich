@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "relation_id": 172506,
   "tag_filter": "[\"amenity\"=\"motorcycle_parking\"]",
-  "osm_timestamp": "2026-12-12T12:35:06Z",
+  "osm_timestamp": "2026-12-12T14:20:36Z",
   "features": [
     {
       "type": "Feature",
@@ -38,6 +38,7 @@
           "amenity": "motorcycle_parking",
           "capacity": "34",
           "fee": "no",
+          "fixme": "The council motorcycle parking page (checked 2026-12-12) no longer lists St Giles, and the car park page shows charges with no motorcycle exemption. Check on site whether motorcycles still park free and how many spaces there are.",
           "name": "Saint Giles Multistorey"
         },
         "center": [
@@ -60,10 +61,12 @@
         "osm_id": 849413397,
         "tags": {
           "amenity": "motorcycle_parking",
-          "capacity": "16",
+          "capacity": "15",
           "covered": "no",
+          "fee": "no",
           "name": "Bethel Street",
-          "note": "Bethel Street (outside the Forum) - 15 spaces with security rails"
+          "note": "Bethel Street (outside the Forum) - 15 spaces with security rails",
+          "source": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
         },
         "center": [
           1.2916386,
@@ -86,8 +89,10 @@
         "tags": {
           "amenity": "motorcycle_parking",
           "capacity": "14",
+          "fee": "no",
           "name": "Farmers Avenue",
-          "note": "On street Farmers Avenue (outside Castle Mall/Vue Cinema) - 14 spaces with security rails"
+          "note": "On street Farmers Avenue (outside Castle Mall/Vue Cinema) - 14 spaces with security rails",
+          "source": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
         },
         "center": [
           1.2961041,
@@ -113,6 +118,7 @@
           "check_date:capacity": "2021-09-28",
           "covered": "no",
           "fee": "no",
+          "name": "Waitrose Car Park",
           "parking": "surface",
           "shelter": "no"
         },
@@ -140,6 +146,7 @@
           "check_date:capacity": "2020-11-19",
           "covered": "no",
           "fee": "no",
+          "name": "Sportspark",
           "parking": "surface"
         },
         "center": [
@@ -164,6 +171,7 @@
           "amenity": "motorcycle_parking",
           "capacity": "4",
           "motorcycle_parking": "stands",
+          "name": "Oak Grove Community Church",
           "parking": "surface"
         },
         "center": [
@@ -218,7 +226,7 @@
           "fee": "no",
           "name": "Barn Road Car Park",
           "note": "Shared with cars. Motorcycles free.",
-          "source": "https://www.norwich.gov.uk/info/20008/parking/1565/motorcycle_parking;https://www.norwich.gov.uk/directory_record/851/barn_road_car_park_nr2_4sz"
+          "source": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich;https://www.norwich.gov.uk/parking/find-car-parking-norwich/barn-road-car-park"
         },
         "center": [
           1.2861173,
@@ -298,8 +306,10 @@
           "amenity": "motorcycle_parking",
           "capacity": "5",
           "covered": "no",
+          "fee": "no",
           "name": "Theatre Street",
-          "note": "Marked bays near to Theatre Royal, adjacent to Dencora House"
+          "note": "Marked bays near to Theatre Royal, adjacent to Dencora House",
+          "source": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
         },
         "center": [
           1.28937985,
