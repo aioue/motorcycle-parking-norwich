@@ -2,9 +2,18 @@ html, body { height: 100%; margin: 0; }
 body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 #map { position: absolute; inset: 0; }
 
+/* Top-left column: title card, list of places in view, extra info. Stacking them in one
+   flex column keeps each box under the one above whatever its height (list open or folded). */
+#panel {
+  position: absolute; top: 8px; left: 8px; z-index: 1000;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  width: min(300px, calc(100vw - 16px)); max-height: calc(100% - 16px);
+  pointer-events: none; /* the gaps between boxes let map drags through */
+}
+#panel > * { pointer-events: auto; }
+
 /* Title card. Kept small so it covers little of the map on a 375px wide phone. */
 #card {
-  position: absolute; top: 8px; left: 8px; z-index: 1000;
   max-width: min(260px, calc(100vw - 80px));
   padding: 6px 10px; box-sizing: border-box;
   background: rgba(255, 255, 255, 0.94); color: #111;
@@ -18,9 +27,8 @@ body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; 
 #card .icon { width: 14px; height: 14px; flex: none; }
 
 /* List of the spots inside the visible part of the map, under the title card. */
-#list {
-  position: absolute; left: 8px; z-index: 1000;
-  width: min(300px, calc(100vw - 16px)); box-sizing: border-box;
+#list, #info {
+  width: 100%; box-sizing: border-box; flex: none;
   background: rgba(255, 255, 255, 0.94); color: #111;
   border-radius: 6px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
   font-size: 13px; overflow: hidden;
@@ -44,7 +52,17 @@ body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; 
 }
 #list .unknown, #list button.name.unknown { color: #888; }
 #list.collapsed #list-scroll { display: none; }
-#card a, .leaflet-popup-content a { color: #0b5cad; }
+#card a, #info a, .leaflet-popup-content a { color: #0b5cad; }
+
+/* Extra info from config.js. A <details> box: open on wide screens, folded on phones. */
+#info { padding: 6px 10px; }
+#info summary { font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; list-style: none; }
+#info summary::-webkit-details-marker { display: none; }
+#info summary::after { content: "▸"; margin-left: auto; color: #555; }
+#info[open] summary::after { content: "▾"; }
+#info ul { margin: 4px 0 6px; padding-left: 24px; }
+#info p { margin: 6px 0 0; display: flex; gap: 6px; align-items: flex-start; }
+#info .icon { width: 15px; height: 15px; flex: none; margin-top: 1px; }
 
 /* Round marker with the number of spaces, or P when unknown. */
 .pin {

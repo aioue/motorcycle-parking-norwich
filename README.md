@@ -36,7 +36,7 @@ Only map what you have seen yourself, or what comes from a source you are allowe
 You only need to edit one file.
 
 1. Fork this repository on GitHub.
-2. Edit `config.js`. Change the title, the place name and the relation id. To find the relation id, search for your city on openstreetmap.org, click the boundary result, and read the number in the address bar after `/relation/`. For Norwich it is 172506. Also set the fallback map centre. In `index.html`, change the `<title>` and the description line to match.
+2. Edit `config.js`. Change the title, the place name and the relation id. To find the relation id, search for your city on openstreetmap.org, click the boundary result, and read the number in the address bar after `/relation/`. For Norwich it is 172506. Also set the fallback map centre. The `info` box under the list holds Norwich's local parking rules: rewrite it for your city, or set it to `null` to hide it. In `index.html`, change the `<title>` and the description line to match.
 3. In your fork, open Settings, then Pages. Under "Build and deployment" choose "Deploy from a branch", branch `main`, folder `/ (root)`.
 4. Open the Actions tab and enable workflows. Run "refresh data" once with "Run workflow". The saved copy in `data/parking.geojson` is for Norwich at first. The script sees that your relation id is different and replaces it with data for your city, even if your city has none yet. After that, the script will not replace a non-empty saved copy with an empty answer for the same place.
 

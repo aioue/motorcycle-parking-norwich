@@ -22,6 +22,21 @@ export default {
   fallbackCenter: [52.6309, 1.2974],
   fallbackZoom: 13,
 
+  // Optional box under the list, for local rules OpenStreetMap does not hold.
+  // HTML is allowed. :info: and :clock: become small icons. Set info: null to hide the box.
+  // summary is the line shown when the box is folded (it starts folded on phones).
+  // Source for Norwich: https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich
+  info: {
+    summary: ":info: You can also park for free in:",
+    body: `<ul>
+        <li>Pay &amp; display bays</li>
+        <li>Permit bays</li>
+        <li>Limited waiting bays</li>
+      </ul>
+      <p>:clock: <span>Time limits apply - follow the signs in each bay.</span></p>
+      <p>🅿️ <span>Parking is free in <a href="https://www.norwich.gov.uk/parking/find-car-parking-norwich" target="_blank" rel="noopener">Council pay and display car parks</a>.</span></p>`,
+  },
+
   // Home of this project. Used by the "About / add a spot" link.
   repoUrl: "https://github.com/aioue/motorcycle-parking-norwich",
 };

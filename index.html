@@ -11,6 +11,7 @@
 </head>
 <body>
   <div id="map" aria-label="Map of motorcycle parking"></div>
+  <div id="panel">
   <div id="card">
     <h1 id="title">Motorcycle parking</h1>
     <p id="status">Loading...</p>
@@ -28,6 +29,12 @@
         <tbody></tbody>
       </table>
     </div>
+  </div>
+  <!-- Filled from config.js (info); hidden when that is empty. -->
+  <details id="info" hidden>
+    <summary></summary>
+    <div id="info-body"></div>
+  </details>
   </div>
   <script src="vendor/leaflet/leaflet.js"></script>
   <script type="module" src="app.js"></script>

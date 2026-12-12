@@ -127,7 +127,7 @@ function show(geojson, source) {
 }
 
 // ---- List of the spots in view ----
-// Sits under the title card. Open by default on wide screens; on phones it starts folded
+// Sits under the title card, in the #panel column. Open by default on wide screens; on phones it starts folded
 // so it does not hide the map, and folds again after a row is tapped.
 const listEl = document.getElementById("list");
 const listToggle = document.getElementById("list-toggle");
@@ -135,11 +135,6 @@ const listBody = listEl.querySelector("tbody");
 const narrow = window.matchMedia("(max-width: 600px)");
 let listOpen = !narrow.matches;
 listEl.classList.toggle("collapsed", !listOpen);
-
-function placeList() {
-  const card = document.getElementById("card");
-  listEl.style.top = card.offsetTop + card.offsetHeight + 8 + "px";
-}
 
 function setListOpen(open) {
   listOpen = open;
@@ -173,7 +168,6 @@ function updateList() {
     return;
   }
   listEl.hidden = false;
-  placeList();
   const bounds = map.getBounds();
   const centre = map.getCenter();
   const inView = shown.features
@@ -218,7 +212,24 @@ function updateList() {
   }
 }
 map.on("moveend", updateList);
-window.addEventListener("resize", placeList);
+
+// ---- Extra info box (config.info) ----
+// config.info is HTML written by whoever runs the site, not map data, so it is trusted.
+// :info: and :clock: are replaced with small icons.
+const ICONS = {
+  info: '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="#0b5cad"/><rect x="7" y="7" width="2" height="5" fill="#fff"/><circle cx="8" cy="4.6" r="1.1" fill="#fff"/></svg>',
+  clock: '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.8" fill="none" stroke="#0b5cad" stroke-width="1.6"/><path d="M8 4v4.3l2.8 1.7" fill="none" stroke="#0b5cad" stroke-width="1.6" stroke-linecap="round"/></svg>',
+};
+const withIcons = (html) => html.replace(/:(info|clock):/g, (_, k) => ICONS[k]);
+const infoEl = document.getElementById("info");
+if (config.info && config.info.summary) {
+  infoEl.querySelector("summary").innerHTML = withIcons(config.info.summary);
+  document.getElementById("info-body").innerHTML = withIcons(config.info.body || "");
+  infoEl.open = !narrow.matches; // folded on phones, like the list
+  infoEl.hidden = false;
+  L.DomEvent.disableClickPropagation(infoEl);
+  L.DomEvent.disableScrollPropagation(infoEl);
+}
 
 // ---- Load: saved copy first so the map appears at once, then live data ----
 let haveSnapshot = false;
