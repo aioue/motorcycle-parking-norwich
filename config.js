@@ -54,7 +54,8 @@ export default {
   // summary is the line shown when the box is folded (it starts folded on phones).
   // Source for Norwich: https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich
   info: {
-    summary: ":info: You can also park for free in:",
+    // A link in summary opens the page; clicking anywhere else on the line folds the box.
+    summary: ':info: <span>You can also park for <a href="https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich" target="_blank" rel="noopener">free</a> in:</span>',
     body: `<ul>
         <li>Pay &amp; display bays</li>
         <li>Permit bays</li>
