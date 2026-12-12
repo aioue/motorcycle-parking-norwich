@@ -71,6 +71,11 @@ if (!result) {
 
 const { geojson } = result;
 const endpoint = result.endpoint ?? result.url; // where the data came from, for messages and source_url
+// One line per run on what came back, so a log shows whether both sources agree.
+console.log(
+  `Got ${geojson.features.length} features from ${source} (${endpoint}), data as of ${geojson.osm_timestamp}; ` +
+    `same spots as the saved copy: ${JSON.stringify(existing?.features) === JSON.stringify(geojson.features)}`,
+);
 const sameArea =
   existing && existing.relation_id === config.relationId && existing.tag_filter === config.tagFilter;
 if (geojson.features.length === 0 && existing && existing.features?.length > 0 && sameArea) {
