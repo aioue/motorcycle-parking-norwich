@@ -2,9 +2,9 @@
   "type": "FeatureCollection",
   "relation_id": 172506,
   "tag_filter": "[\"amenity\"=\"motorcycle_parking\"]",
-  "osm_timestamp": "2026-12-12T14:57:06Z",
+  "osm_timestamp": "2026-12-12T15:27:36Z",
   "source": "overpass",
-  "source_url": "https://overpass.atownsend.org.uk/api/interpreter",
+  "source_url": "https://overpass-api.de/api/interpreter",
   "features": [
     {
       "type": "Feature",
@@ -41,7 +41,6 @@
         "tags": {
           "amenity": "motorcycle_parking",
           "capacity": "34",
-          "fee": "no",
           "fixme": "The council motorcycle parking page (checked 2026-12-12) no longer lists St Giles, and the car park page shows charges with no motorcycle exemption. Check on site whether motorcycles still park free and how many spaces there are.",
           "name": "Saint Giles Multistorey"
         },
