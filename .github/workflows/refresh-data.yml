@@ -1,17 +1,34 @@
-# Keeps data/parking.geojson, the saved copy of the map data, up to date.
-# The saved copy exists because the Overpass service is sometimes down. The page then
-# still shows the saved copy instead of an empty map.
+# Keeps data/parking.geojson, the copy of OpenStreetMap data that the page shows, up to date.
+# The page does not query Overpass itself. This job does, once an hour, and the page reads
+# the file it saves.
 #
-# GitHub turns off scheduled workflows in a repository with no activity for 60 days.
-# If that happens the saved copy stops updating, but the page still fetches live data
-# each time it opens, so the map stays current. Run this workflow by hand to turn the
-# schedule back on.
+# Data source: the Overpass servers in config.js, one after another. If all of them fail,
+# scripts/fetch-data.mjs exits with code 3 and this job installs osmium-tool and uses the
+# daily Geofabrik download instead (config.js, "extract"). osmium is installed only then,
+# because it takes about a minute.
+#
+# The file is rewritten when the spots change, and at least once a week (the date shown on
+# the page stays within a week). That weekly commit also stops GitHub from turning off this
+# schedule: it does that after 60 days without repository activity.
 name: refresh data
 
 on:
   schedule:
-    - cron: "17 4 * * *" # odd minute: many schedules fire on the hour and start late
+    - cron: "17 * * * *" # hourly at :17. An odd minute, because many schedules fire on the hour and start late
   workflow_dispatch:
+    inputs:
+      source:
+        description: "auto: Overpass first, then the Geofabrik download. extract: Geofabrik download only."
+        type: choice
+        options:
+          - auto
+          - extract
+        default: auto
+
+# One run at a time, and a run that has started is never cancelled: two runs could push at once.
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -24,8 +41,23 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26 # current active LTS (nodejs.org, 2026-12-12)
+      - name: Install osmium (only when asked for the extract)
+        if: inputs.source == 'extract'
+        run: sudo apt-get update && sudo apt-get install -y osmium-tool
       - name: Fetch data
-        run: node scripts/fetch-data.mjs
+        env:
+          DATA_SOURCE: ${{ inputs.source }} # empty on scheduled runs, which means auto
+        run: |
+          # Exit codes: 0 written or unchanged, 2 refused (zero results), 3 every Overpass
+          # server failed, 1 anything else. Only 3 is retried, with the extract.
+          code=0
+          node scripts/fetch-data.mjs || code=$?
+          if [ "$code" -eq 3 ]; then
+            sudo apt-get update && sudo apt-get install -y osmium-tool
+            DATA_SOURCE=extract node scripts/fetch-data.mjs
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
       - name: Commit if changed
         run: |
           if git diff --quiet -- data/parking.geojson; then

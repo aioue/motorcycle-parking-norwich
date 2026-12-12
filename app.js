@@ -1,5 +1,4 @@
 import config from "./config.js";
-import { fetchGeoJSON } from "./overpass.js";
 
 const L = window.L; // Leaflet, loaded by a plain script tag from vendor/leaflet/
 
@@ -27,11 +26,9 @@ map.on("moveend", updateAddLink);
 updateAddLink();
 
 // ---- Features ----
-let layer = null;
 let shown = null; // the FeatureCollection on the map, for the list
 let markers = new Map(); // feature -> its marker, so a list row can open the popup
-let shownKey = "";
-let userMoved = false; // once the person pans or zooms, new data must not move the map
+let userMoved = false; // once the person pans or zooms, loading data must not move the map
 for (const ev of ["mousedown", "touchstart", "wheel", "keydown"]) {
   map.getContainer().addEventListener(ev, () => (userMoved = true), { passive: true });
 }
@@ -103,26 +100,17 @@ function buildLayer(geojson) {
   return group;
 }
 
-function show(geojson, source) {
-  const key = JSON.stringify(geojson.features);
-  if (key !== shownKey) {
-    if (layer) layer.remove();
-    layer = buildLayer(geojson).addTo(map);
-    shownKey = key;
-    shown = geojson;
-    if (geojson.features.length && !userMoved) {
-      map.fitBounds(layer.getBounds(), { padding: [50, 50], maxZoom: 17 });
-    }
+function show(geojson) {
+  const layer = buildLayer(geojson).addTo(map);
+  shown = geojson;
+  if (geojson.features.length && !userMoved) {
+    map.fitBounds(layer.getBounds(), { padding: [50, 50], maxZoom: 17 });
   }
   const n = geojson.features.length;
   const places = `${n} ${n === 1 ? "place" : "places"}`;
-  if (source === "live") {
-    statusEl.textContent = `${places} · live from OpenStreetMap`;
-  } else {
-    const d = geojson.osm_timestamp ? new Date(geojson.osm_timestamp) : null;
-    const when = d && !isNaN(d) ? d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "unknown date";
-    statusEl.textContent = `${places} · saved copy from ${when}`;
-  }
+  const d = geojson.osm_timestamp ? new Date(geojson.osm_timestamp) : null;
+  const when = d && !isNaN(d) ? d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "unknown date";
+  statusEl.textContent = `${places} · OpenStreetMap data from ${when}`;
   updateList();
 }
 
@@ -232,26 +220,19 @@ if (config.info && config.info.summary) {
   L.DomEvent.disableScrollPropagation(infoEl);
 }
 
-// ---- Load: saved copy first so the map appears at once, then live data ----
-let haveSnapshot = false;
+// ---- Load the saved copy ----
+// The page sends no map query of its own: the people who run the public map-data servers
+// ask websites not to send one on every page view. A GitHub job keeps this file fresh (see
+// .github/workflows/refresh-data.yml).
 try {
   const res = await fetch("data/parking.geojson", { cache: "no-cache" });
   if (!res.ok) throw new Error("HTTP " + res.status);
   const snap = await res.json();
-  haveSnapshot = Array.isArray(snap.features) && snap.features.length > 0;
-  show(snap, "saved");
-} catch {
-  statusEl.textContent = "Loading live data...";
-}
-
-try {
-  const { geojson } = await fetchGeoJSON(config);
-  // A zero-result answer never replaces data we already show. It is only used
-  // when there was nothing to show, and then it is a genuine "none found".
-  if (geojson.features.length > 0 || !haveSnapshot) show(geojson, "live");
+  if (!Array.isArray(snap.features)) throw new Error("no features list");
+  show(snap);
 } catch (err) {
-  console.warn("Live data unavailable:", err.message);
-  if (!layer) statusEl.textContent = "Could not load data. Try again later.";
+  console.warn("Could not load data/parking.geojson:", err.message);
+  statusEl.textContent = "Could not load data. Try again later.";
 }
 
 // ---- Show my location ----

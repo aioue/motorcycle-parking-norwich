@@ -1,14 +1,28 @@
 // Saves a copy of the current OpenStreetMap data to data/parking.geojson.
 // Run with: node scripts/fetch-data.mjs   (Node 20 or newer, no packages needed)
 //
+// Where the data comes from:
+//   1. The Overpass servers in config.overpassEndpoints, one after another.
+//   2. If all of them fail: the Geofabrik download in config.extract (scripts/from-extract.mjs),
+//      which needs osmium-tool. Set DATA_SOURCE=extract to skip Overpass and go straight there.
+//
+// Exit codes: 0 written or unchanged. 1 failed. 2 refused (see the guard below).
+// 3 every Overpass server failed and the extract could not be tried because osmium is not
+// installed. The workflow installs osmium on 3 and runs again with DATA_SOURCE=extract.
+//
 // Guard: a server that answers with zero results is often broken, not right. So an empty
 // answer never replaces a saved copy that has features, as long as the saved copy is for
 // the same place and the same filter. If config.js was changed to another place or filter
 // (a fork), the saved copy is for something else and is replaced even by an empty answer.
+//
+// The hourly workflow also needs a commit about once a week: the page shows the date of the
+// data, and GitHub turns off scheduled workflows after 60 days without repository activity.
+// So the file is rewritten when the spots change, or when the saved date is over 7 days old.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { fetchGeoJSON } from "../overpass.js";
+import { fetchFromExtract, osmiumAvailable } from "./from-extract.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // CONFIG_FILE and OUT_FILE exist so the guard can be tested without touching real files.
@@ -23,20 +37,40 @@ try {
   // No saved copy yet, or it is unreadable: nothing to protect.
 }
 
+const log = (m) => console.error(m);
+// overpass-api.de answers "permanently banned" to Node's default User-Agent ("node"),
+// checked 2026-12-12. A User-Agent that names the project gets normal answers.
+const userAgent = `osm-parking-map (+${config.repoUrl})`;
+const wantExtract = process.env.DATA_SOURCE === "extract";
+
 let result;
-try {
-  result = await fetchGeoJSON(config, {
-    log: (m) => console.error(m),
-    // overpass-api.de answers "permanently banned" to Node's default User-Agent ("node"),
-    // checked 2026-12-12. A User-Agent that names the project gets normal answers.
-    headers: { "User-Agent": `osm-parking-map (+${config.repoUrl})` },
-  });
-} catch (err) {
-  console.error("Failed: " + err.message);
-  process.exit(1);
+let source;
+if (!wantExtract) {
+  try {
+    // 120 s per server: overpass-api.de took 31 s on 2026-12-12. One server at a time.
+    result = await fetchGeoJSON(config, { timeoutMs: 120000, log, headers: { "User-Agent": userAgent } });
+    source = "overpass";
+  } catch (err) {
+    console.error("Failed: " + err.message);
+    if (!config.extract?.url) process.exit(1);
+    if (!osmiumAvailable()) {
+      console.error("Every Overpass server failed. osmium is not installed, so the extract cannot be tried.");
+      process.exit(3);
+    }
+  }
+}
+if (!result) {
+  try {
+    result = await fetchFromExtract(config, { log, userAgent });
+    source = "extract";
+  } catch (err) {
+    console.error("Failed to use the extract: " + err.message);
+    process.exit(1);
+  }
 }
 
-const { geojson, endpoint } = result;
+const { geojson } = result;
+const endpoint = result.endpoint ?? result.url; // where the data came from, for messages and source_url
 const sameArea =
   existing && existing.relation_id === config.relationId && existing.tag_filter === config.tagFilter;
 if (geojson.features.length === 0 && existing && existing.features?.length > 0 && sameArea) {
@@ -47,9 +81,15 @@ if (geojson.features.length === 0 && existing && existing.features?.length > 0 &
   process.exit(2);
 }
 
-// osm_timestamp moves on every run, so rewriting an unchanged copy would make the daily
-// workflow commit every day. Keep the file as it is when the spots themselves are the same.
-if (sameArea && JSON.stringify(existing.features) === JSON.stringify(geojson.features)) {
+// osm_timestamp moves on every run, so rewriting an unchanged copy would make the hourly
+// workflow commit every hour. Keep the file as it is when the spots themselves are the same,
+// except for the weekly refresh: when the saved date is over 7 days old and the new data is
+// newer, write it anyway. If the source gives no date there is nothing newer to write.
+const WEEK_MS = 7 * 24 * 3600 * 1000;
+const savedTime = Date.parse(existing?.osm_timestamp ?? "");
+const newTime = Date.parse(geojson.osm_timestamp ?? "");
+const stale = !isNaN(newTime) && (isNaN(savedTime) || (newTime > savedTime && Date.now() - savedTime > WEEK_MS));
+if (sameArea && !stale && JSON.stringify(existing.features) === JSON.stringify(geojson.features)) {
   console.log(`No change: ${geojson.features.length} features, same as the saved copy (from ${endpoint})`);
   process.exit(0);
 }
@@ -59,6 +99,8 @@ const out = {
   relation_id: config.relationId,
   tag_filter: config.tagFilter,
   osm_timestamp: geojson.osm_timestamp,
+  source, // "overpass" or "extract". The page does not care which.
+  source_url: endpoint,
   features: geojson.features,
 };
 await mkdir(dirname(outPath), { recursive: true });

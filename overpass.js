@@ -1,14 +1,11 @@
-// Shared by the web page and scripts/fetch-data.mjs. No dependencies.
+// Used only by scripts/fetch-data.mjs. The page does not import it: it reads the saved copy.
+// No dependencies.
 // Asks the Overpass service for OpenStreetMap data and turns the answer into GeoJSON.
 
-// Tried in this order. overpass-api.de is the main public server.
-// The others are backups. Some mirrors answer HTTP 200 with an error page or with
+// Used only when config.js has no overpassEndpoints. The real list, in the order it is
+// tried, lives in config.js. Some mirrors answer HTTP 200 with an error page or with
 // zero results because they lack area data, so every answer is checked below.
-export const ENDPOINTS = [
-  "https://overpass-api.de/api/interpreter",
-  "https://overpass.private.coffee/api/interpreter",
-  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-];
+export const DEFAULT_ENDPOINTS = ["https://overpass-api.de/api/interpreter"];
 
 // Overpass area ids are the relation id plus 3600000000.
 export function areaId(relationId) {
@@ -58,13 +55,14 @@ async function fetchOne(endpoint, query, timeoutMs, extraHeaders) {
 // A mirror that answers with zero elements is remembered but the next one is still tried,
 // because zero is also what a mirror without area data returns. If every endpoint says
 // zero, the empty result is returned and the caller decides whether to trust it.
-// headers: extra request headers. Only scripts/fetch-data.mjs passes one (User-Agent).
-// The page must not: a browser sends its own User-Agent, and a custom header would make
-// the browser send a CORS preflight first.
+// endpoints are tried one at a time, in order, never in parallel. headers: extra request
+// headers. scripts/fetch-data.mjs passes a User-Agent that names the project, which the
+// public servers ask for.
 export async function fetchGeoJSON(
   config,
-  { timeoutMs = 30000, endpoints = ENDPOINTS, log = () => {}, headers = {} } = {},
+  { timeoutMs = 30000, endpoints, log = () => {}, headers = {} } = {},
 ) {
+  endpoints ||= config.overpassEndpoints?.length ? config.overpassEndpoints : DEFAULT_ENDPOINTS;
   const query = buildQuery(config);
   const errors = [];
   let empty = null;
@@ -125,17 +123,19 @@ function elementToFeature(el) {
 }
 
 // Stable order (type, then id) so saved files change only when the data changes.
+// scripts/from-extract.mjs uses it too, so both sources give the same order.
 const TYPE_ORDER = { node: 0, way: 1, relation: 2 };
 
+export function sortFeatures(features) {
+  return features.sort(
+    (a, b) =>
+      TYPE_ORDER[a.properties.osm_type] - TYPE_ORDER[b.properties.osm_type] ||
+      a.properties.osm_id - b.properties.osm_id,
+  );
+}
+
 export function toGeoJSON(json) {
-  const features = (json.elements || [])
-    .map(elementToFeature)
-    .filter(Boolean)
-    .sort(
-      (a, b) =>
-        TYPE_ORDER[a.properties.osm_type] - TYPE_ORDER[b.properties.osm_type] ||
-        a.properties.osm_id - b.properties.osm_id,
-    );
+  const features = sortFeatures((json.elements || []).map(elementToFeature).filter(Boolean));
   return {
     type: "FeatureCollection",
     osm_timestamp: (json.osm3s && json.osm3s.timestamp_osm_base) || null,

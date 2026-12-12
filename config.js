@@ -18,6 +18,33 @@ export default {
   // Several conditions can follow each other: ["amenity"="cafe"]["outdoor_seating"="yes"]
   tagFilter: '["amenity"="motorcycle_parking"]',
 
+  // Overpass servers, tried one after another (never at the same time: the public
+  // servers ask for one connection per client). Only scripts/fetch-data.mjs uses them.
+  // The page reads the saved copy and never calls Overpass, because the people who run
+  // the public servers ask websites not to send a query on every page view.
+  // Checked 2026-12-12 with the Norwich query.
+  overpassEndpoints: [
+    // The main public server. Slow at times (31 s once), so the script waits up to 120 s.
+    "https://overpass-api.de/api/interpreter",
+    // Britain and Ireland only, minutely updates. Remove it for any other country.
+    "https://overpass.atownsend.org.uk/api/interpreter",
+    // Run by VK. The successor of maps.mail.ru.
+    "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+    // No fixed limits, but asks you to limit simultaneous requests. Gave an HTML error page on 2026-12-12.
+    "https://overpass.private.coffee/api/interpreter",
+    // Europe only. Its data can be up to a day old. Wants a User-Agent that names the app.
+    "https://ovp.dresel.systems/api/interpreter",
+  ],
+
+  // Last resort for scripts/fetch-data.mjs when every Overpass server is down: a daily
+  // OpenStreetMap download from Geofabrik, read with osmium-tool in the workflow.
+  // Pick the file that contains your place: open https://download.geofabrik.de/, click
+  // down through continent, country and region, and copy the link to the ".osm.pbf" file.
+  // Smaller regions download faster. Set extract: null to skip this fallback.
+  extract: {
+    url: "https://download.geofabrik.de/europe/united-kingdom/england/norfolk-latest.osm.pbf",
+  },
+
   // Where the map looks if there is no data at all: [latitude, longitude] and zoom (1 to 19).
   fallbackCenter: [52.6309, 1.2974],
   fallbackZoom: 13,
