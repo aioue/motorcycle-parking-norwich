@@ -14,7 +14,8 @@ name: refresh data
 
 on:
   schedule:
-    - cron: "17 * * * *" # hourly at :17. An odd minute, because many schedules fire on the hour and start late
+    - cron: "17 * * * *" # hourly at :17. An odd minute, because many schedules fire on the hour and start late.
+      # If scheduled runs never appear, push any change to this file: GitHub re-reads the schedule on push.
   workflow_dispatch:
     inputs:
       source:
