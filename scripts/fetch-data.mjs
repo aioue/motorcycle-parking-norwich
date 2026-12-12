@@ -88,6 +88,14 @@ if (geojson.features.length === 0 && existing && existing.features?.length > 0 &
 const WEEK_MS = 7 * 24 * 3600 * 1000;
 const savedTime = Date.parse(existing?.osm_timestamp ?? "");
 const newTime = Date.parse(geojson.osm_timestamp ?? "");
+// The Geofabrik download can be up to a day behind Overpass. When Overpass is down for an
+// hour, do not swap a newer saved copy for older extract data (it would flip back an hour
+// later). An extract with no date cannot be shown to be newer, so it is not used over data.
+if (source === "extract" && sameArea && existing?.features?.length > 0 &&
+    (isNaN(newTime) || (!isNaN(savedTime) && newTime <= savedTime))) {
+  console.log(`Keeping the saved copy: it is newer than the extract (${existing.osm_timestamp} vs ${geojson.osm_timestamp})`);
+  process.exit(0);
+}
 const stale = !isNaN(newTime) && (isNaN(savedTime) || (newTime > savedTime && Date.now() - savedTime > WEEK_MS));
 if (sameArea && !stale && JSON.stringify(existing.features) === JSON.stringify(geojson.features)) {
   console.log(`No change: ${geojson.features.length} features, same as the saved copy (from ${endpoint})`);
