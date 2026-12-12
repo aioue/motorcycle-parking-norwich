@@ -135,6 +135,7 @@ const listBody = listEl.querySelector("tbody");
 const narrow = window.matchMedia("(max-width: 600px)");
 let listOpen = !narrow.matches;
 listEl.classList.toggle("collapsed", !listOpen);
+listToggle.setAttribute("aria-expanded", String(listOpen)); // drives the arrow too
 
 function setListOpen(open) {
   listOpen = open;
@@ -182,7 +183,7 @@ function updateList() {
       return centre.distanceTo(a.ll) - centre.distanceTo(b.ll);
     });
   const n = inView.length;
-  listToggle.textContent = `${listOpen ? "▾" : "▸"} ${n} ${n === 1 ? "place" : "places"} in view`;
+  listToggle.textContent = `${n} ${n === 1 ? "place" : "places"} in view`; // the arrow is CSS (.box-head)
   if (!listOpen) return;
   listBody.replaceChildren();
   for (const { f } of inView) {
