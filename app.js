@@ -50,11 +50,13 @@ function yesNo(v) {
 const isCarPark = (f) => f.properties.kind === "car_park";
 
 // charge:motorcycle is what a motorcycle pays, which can differ from fee (what cars pay).
-// Zero in any form ("0", "0 GBP", "0.00 GBP") is free; any other value is a charge.
+// Zero in any form ("0", "0 GBP", "0.00 GBP", "0 GBP/hour") and the words free/no/none
+// are free; any other value (including several values, "0;1 GBP") is a charge.
 function motorcycleCharge(tags) {
   const c = tags["charge:motorcycle"];
   if (c == null || String(c).trim() === "") return null;
-  return /^\s*0+(?:[.,]0+)?\s*(?:[A-Za-z]{3})?\s*$/.test(c) ? "free" : "paid";
+  const zero = /^\s*(?:free|no|none|0+(?:[.,]0+)?(?:\s*[A-Za-z]{3})?(?:\s*(?:\/|per)\s*[\w ]+)?)\s*$/i;
+  return zero.test(c) ? "free" : "paid";
 }
 
 function popupFor(feature) {
@@ -69,7 +71,7 @@ function popupFor(feature) {
   if (t.covered) line(`Covered: ${yesNo(t.covered)}`);
   else if (t.shelter) line(`Covered: ${yesNo(t.shelter)}`);
   const moto = motorcycleCharge(t);
-  if (moto === "free") line(t.fee === "yes" ? "Free for motorcycles (cars pay)" : "Free for motorcycles");
+  if (moto === "free") line(carPark && t.fee === "yes" ? "Free for motorcycles (cars pay)" : "Free for motorcycles");
   else if (moto === "paid") line(`Motorcycles pay: ${t["charge:motorcycle"]}`);
   // A car park's fee tag is about cars, so it says nothing about what motorcycles pay.
   else if (carPark) line(t.fee === "yes" ? "Cars pay; cost for motorcycles not recorded" : "Cost for motorcycles: not recorded");

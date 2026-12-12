@@ -194,4 +194,11 @@ test("toGeoJSON: kind from the filters; closed way car park gets a bounds centre
   assert.equal(toGeoJSON(json).features[1].properties.kind, "motorcycle_parking"); // no config: default
 });
 
+test("toGeoJSON: a filter parseTagFilter cannot read (regex) does not throw", () => {
+  const json = { elements: [{ type: "node", id: 1, lat: 52.6, lon: 1.3, tags: { amenity: "motorcycle_parking", name: "x" } }] };
+  const g = toGeoJSON(json, { tagFilter: '["name"~"x"]', carParkFilter: null });
+  assert.equal(g.features.length, 1);
+  assert.equal(g.features[0].properties.kind, "motorcycle_parking");
+});
+
 console.log(`${n} tests passed`);

@@ -191,11 +191,19 @@ export function sortFeatures(features) {
 // config (optional) decides each feature's kind from its tags. Without it every feature is
 // "motorcycle_parking". A feature that matches no filter (cannot happen with a correct
 // query) is also given the first kind.
+// Overpass accepts filter syntax parseTagFilter does not read (regular expressions, for
+// example). Such a filter must not break the refresh: it is skipped here, so its places get
+// the first kind, instead of throwing and failing every server.
 export function toGeoJSON(json, config) {
-  const filters = filtersOf(config || { tagFilter: "" }).map((f) => ({
-    kind: f.kind,
-    conditions: f.filter ? parseTagFilter(f.filter) : [],
-  }));
+  const filters = filtersOf(config || { tagFilter: "" }).flatMap((f) => {
+    if (!f.filter) return [{ kind: f.kind, conditions: [] }];
+    try {
+      return [{ kind: f.kind, conditions: parseTagFilter(f.filter) }];
+    } catch {
+      return [];
+    }
+  });
+  if (filters.length === 0) filters.push({ kind: "motorcycle_parking", conditions: [] });
   const features = sortFeatures((json.elements || []).map(elementToFeature).filter(Boolean));
   for (const f of features) f.properties.kind = kindOf(f.properties.tags, filters) || filters[0].kind;
   return {
