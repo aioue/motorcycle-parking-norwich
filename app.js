@@ -179,7 +179,14 @@ function updateList() {
   const inView = shown.features
     .map((f) => ({ f, ll: L.latLng(f.properties.center[1], f.properties.center[0]) }))
     .filter(({ ll }) => bounds.contains(ll))
-    .sort((a, b) => centre.distanceTo(a.ll) - centre.distanceTo(b.ll)); // nearest the middle first
+    // A to Z by name. Spots with no name go last, nearest the middle of the map first.
+    .sort((a, b) => {
+      const an = a.f.properties.tags.name;
+      const bn = b.f.properties.tags.name;
+      if (an && bn) return an.localeCompare(bn, "en", { sensitivity: "base", numeric: true });
+      if (an || bn) return an ? -1 : 1;
+      return centre.distanceTo(a.ll) - centre.distanceTo(b.ll);
+    });
   const n = inView.length;
   listToggle.textContent = `${listOpen ? "▾" : "▸"} ${n} ${n === 1 ? "place" : "places"} in view`;
   if (!listOpen) return;
