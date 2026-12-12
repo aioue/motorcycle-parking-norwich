@@ -184,11 +184,18 @@ function updateList() {
   listToggle.textContent = `${listOpen ? "▾" : "▸"} ${n} ${n === 1 ? "place" : "places"} in view`;
   if (!listOpen) return;
   listBody.replaceChildren();
-  for (const { f } of inView) {
+  inView.forEach(({ f }, i) => {
     const t = f.properties.tags;
-    const row = el("tr", null, { tabindex: "0" });
-    cell(row, t.name || null, "No name in OpenStreetMap");
-    if (!t.name) row.firstChild.textContent = "Unnamed";
+    const row = el("tr");
+    row.appendChild(el("td", `${i + 1}.`, { class: "num" }));
+    // The name is a real button so it looks clickable and works from the keyboard.
+    // The whole row is clickable too, for a bigger target on phones.
+    const nameCell = row.appendChild(el("td"));
+    const btn = nameCell.appendChild(el("button", t.name || "Unnamed", { type: "button", class: "name" }));
+    if (!t.name) {
+      btn.classList.add("unknown");
+      btn.title = "No name in OpenStreetMap";
+    }
     cell(row, t.capacity || null, "Number of spaces not recorded");
     cell(row, costOf(t), "Cost not recorded");
     const open = () => {
@@ -201,9 +208,8 @@ function updateList() {
       marker.openPopup();
     };
     row.addEventListener("click", open);
-    row.addEventListener("keydown", (e) => e.key === "Enter" && open());
     listBody.appendChild(row);
-  }
+  });
 }
 map.on("moveend", updateList);
 window.addEventListener("resize", placeList);
