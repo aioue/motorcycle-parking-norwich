@@ -1,0 +1,338 @@
+{
+  "type": "FeatureCollection",
+  "relation_id": 172506,
+  "tag_filter": "[\"amenity\"=\"motorcycle_parking\"]",
+  "osm_timestamp": "2026-12-12T12:35:06Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 849413378,
+        "tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "6",
+          "covered": "no",
+          "name": "Tombland",
+          "note": "Unmarked bays. Informal motorcycle parking is also available on cobbled area."
+        },
+        "center": [
+          1.2988866,
+          52.6305956
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.2988866,
+          52.6305956
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 849413386,
+        "tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "34",
+          "fee": "no",
+          "name": "Saint Giles Multistorey"
+        },
+        "center": [
+          1.2904757,
+          52.6296069
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.2904757,
+          52.6296069
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 849413397,
+        "tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "16",
+          "covered": "no",
+          "name": "Bethel Street",
+          "note": "Bethel Street (outside the Forum) - 15 spaces with security rails"
+        },
+        "center": [
+          1.2916386,
+          52.6280667
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.2916386,
+          52.6280667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 849413401,
+        "tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "14",
+          "name": "Farmers Avenue",
+          "note": "On street Farmers Avenue (outside Castle Mall/Vue Cinema) - 14 spaces with security rails"
+        },
+        "center": [
+          1.2961041,
+          52.6271216
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.2961041,
+          52.6271216
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 918060309,
+        "tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "3",
+          "check_date:capacity": "2021-09-28",
+          "covered": "no",
+          "fee": "no",
+          "parking": "surface",
+          "shelter": "no"
+        },
+        "center": [
+          1.2507027,
+          52.6076105
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.2507027,
+          52.6076105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 918065883,
+        "tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "10",
+          "check_date:capacity": "2020-11-19",
+          "covered": "no",
+          "fee": "no",
+          "parking": "surface"
+        },
+        "center": [
+          1.2406297,
+          52.6250596
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.2406297,
+          52.6250596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 5076957285,
+        "tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "4",
+          "motorcycle_parking": "stands",
+          "parking": "surface"
+        },
+        "center": [
+          1.2932814,
+          52.6523193
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.2932814,
+          52.6523193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 10750293471,
+        "tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "15",
+          "covered": "yes",
+          "fee": "no",
+          "name": "Riverside Car Park",
+          "note": "Motorcycles can park for free inside, to the left of the exit barrier in the multi-story carpark.",
+          "source": "https://riversidenorwich.co.uk/your-visit/getting-here"
+        },
+        "center": [
+          1.3059657,
+          52.6255898
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.3059657,
+          52.6255898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 10750365412,
+        "tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "147",
+          "covered": "yes",
+          "fee": "no",
+          "name": "Barn Road Car Park",
+          "note": "Shared with cars. Motorcycles free.",
+          "source": "https://www.norwich.gov.uk/info/20008/parking/1565/motorcycle_parking;https://www.norwich.gov.uk/directory_record/851/barn_road_car_park_nr2_4sz"
+        },
+        "center": [
+          1.2861173,
+          52.6320594
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.2861173,
+          52.6320594
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 1563557728,
+        "tags": {
+          "access": "yes",
+          "amenity": "motorcycle_parking",
+          "capacity": "36",
+          "covered": "no",
+          "description": "Unmarked spaces with wall tethers",
+          "fee": "no",
+          "name": "St Peters Street",
+          "parking": "surface"
+        },
+        "center": [
+          1.2923334999999998,
+          52.62819275
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2922736,
+              52.628253
+            ],
+            [
+              1.2922645,
+              52.6282002
+            ],
+            [
+              1.2922538,
+              52.6281385
+            ],
+            [
+              1.2924012,
+              52.6281325
+            ],
+            [
+              1.2924035,
+              52.6281461
+            ],
+            [
+              1.2924132,
+              52.6282474
+            ],
+            [
+              1.2922736,
+              52.628253
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 1563754108,
+        "tags": {
+          "amenity": "motorcycle_parking",
+          "capacity": "5",
+          "covered": "no",
+          "name": "Theatre Street",
+          "note": "Marked bays near to Theatre Royal, adjacent to Dencora House"
+        },
+        "center": [
+          1.28937985,
+          52.62760755
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2893973,
+              52.6276105
+            ],
+            [
+              1.2893624,
+              52.6276188
+            ],
+            [
+              1.2893657,
+              52.6276018
+            ],
+            [
+              1.2893885,
+              52.6275963
+            ],
+            [
+              1.2893973,
+              52.6276105
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

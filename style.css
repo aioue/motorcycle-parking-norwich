@@ -1,0 +1,43 @@
+html, body { height: 100%; margin: 0; }
+body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+#map { position: absolute; inset: 0; }
+
+/* Title card. Kept small so it covers little of the map on a 375px wide phone. */
+#card {
+  position: absolute; top: 8px; left: 8px; z-index: 1000;
+  max-width: min(260px, calc(100vw - 80px));
+  padding: 6px 10px; box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.94); color: #111;
+  border-radius: 6px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
+#card h1 { margin: 0; font-size: 15px; line-height: 1.25; }
+#card p { margin: 2px 0 0; }
+#status { font-size: 12px; color: #444; }
+#card .links { font-size: 12px; }
+#card .links a { margin-right: 10px; white-space: nowrap; }
+#card a, .leaflet-popup-content a { color: #0b5cad; }
+
+/* Round marker with the number of spaces, or P when unknown. */
+.pin {
+  display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%;
+  background: #0b3d91; color: #fff; border: 2px solid #fff;
+  font: 700 13px/1 system-ui, sans-serif;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.leaflet-popup-content { margin: 10px 14px; font-size: 14px; }
+.leaflet-popup-content h2 { margin: 0 0 4px; font-size: 16px; }
+.leaflet-popup-content p { margin: 2px 0; }
+.leaflet-popup-content .actions { margin-top: 8px; }
+.leaflet-popup-content .actions a { margin-right: 12px; }
+
+.locate-btn {
+  display: block; width: 34px; height: 34px; line-height: 34px; text-align: center;
+  background: #fff; color: #111; font-size: 20px; text-decoration: none; cursor: pointer;
+}
+#locate-msg {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 1000;
+  background: rgba(0, 0, 0, 0.8); color: #fff; padding: 6px 12px; border-radius: 6px;
+  font-size: 13px; max-width: 80vw; display: none;
+}

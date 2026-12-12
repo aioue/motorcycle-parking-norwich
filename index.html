@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Motorcycle parking in Norwich</title>
+  <meta name="description" content="Map of motorcycle parking in Norwich, UK, from OpenStreetMap. Anyone can fix or add a spot.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" aria-label="Map of motorcycle parking"></div>
+  <div id="card">
+    <h1 id="title">Motorcycle parking</h1>
+    <p id="status">Loading...</p>
+    <p class="links">
+      <a id="about-link" href="#">About / add a spot</a>
+      <a id="add-link" href="#" target="_blank" rel="noopener">Add missing parking</a>
+    </p>
+  </div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
