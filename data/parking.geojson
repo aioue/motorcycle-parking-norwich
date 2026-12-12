@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "relation_id": 172506,
   "tag_filter": "[\"amenity\"=\"motorcycle_parking\"] + [\"amenity\"=\"parking\"][\"motorcycle\"=\"yes\"]",
-  "osm_timestamp": "2026-12-12T17:37:09Z",
+  "osm_timestamp": "2026-12-12T17:50:20Z",
   "source": "overpass",
   "source_url": "https://overpass-api.de/api/interpreter",
   "features": [
@@ -265,19 +265,18 @@
           "amenity": "parking",
           "capacity": "187",
           "capacity:disabled": "4",
+          "charge:conditional": "7.60 GBP @ (stay > 5 hours); 7.30 GBP @ (stay <= 5 hours); 7.00 GBP @ (stay <= 4 hours); 5.20 GBP @ (stay <= 3 hours); 3.30 GBP @ (stay <= 2 hours); 2.30 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
           "fee": "yes",
-          "fee:amount:1_hour": "£1.40 GBP",
-          "fee:amount:2_hour": "£2.80 GBP",
-          "fee:amount:3_hour": "£4.20 GBP",
-          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
-          "fee:amount:maximum": "£5.40 GBP",
           "motorcycle": "yes",
           "name": "Rouen Road",
+          "note": "Daytime charges 05:00-18:30, evening charge 18:30-05:00 (evening tickets valid until 09:00 the next day). Stays that cross 18:30 pay both charges.",
           "operator": "Norwich City Council",
           "park_ride": "no",
           "parking": "surface",
-          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/rouen-road-car-park",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/rouen-road-car-park"
         },
         "center": [
           1.2996644000000002,
@@ -328,13 +327,12 @@
           "amenity": "parking",
           "capacity": "90",
           "capacity:disabled": "4",
-          "charge": "£2.00 GBP / hour;£8.50 GBP/5 hours",
-          "charge:conditional": "£2.20 GBP @ Mo-Su,PH 18:30-09:00",
-          "charge:maximum": "£15.00 GBP",
+          "charge:conditional": "22.90 GBP @ (stay > 5 hours); 12.60 GBP @ (stay <= 5 hours); 10.10 GBP @ (stay <= 4 hours); 7.60 GBP @ (stay <= 3 hours); 5.00 GBP @ (stay <= 2 hours); 2.60 GBP @ (stay <= 1 hour); 3.50 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
           "fee": "yes",
           "motorcycle": "yes",
           "name": "Chantry",
+          "note": "Daytime charges 05:00-18:30, evening charge 18:30-05:00 (evening tickets valid until 07:00 the next day). Stays that cross 18:30 pay both charges.",
           "opening_hours": "24/7",
           "operator": "Norwich City Council",
           "park_ride": "no",
@@ -343,9 +341,10 @@
           "payment:coins": "yes",
           "payment:contactless": "yes",
           "payment:google_pay": "yes",
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/chantry-car-park",
           "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
           "surface": "asphalt",
-          "website": "https://www.norwich.gov.uk/directory_record/852/chantry_car_park_nr2_1rg"
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/chantry-car-park"
         },
         "center": [
           1.2915037,
@@ -462,20 +461,19 @@
           "addr:street": "Westwick Street",
           "amenity": "parking",
           "capacity": "107",
+          "charge:conditional": "7.80 GBP @ (stay > 5 hours); 7.40 GBP @ (stay <= 5 hours); 6.90 GBP @ (stay <= 4 hours); 5.10 GBP @ (stay <= 3 hours); 3.30 GBP @ (stay <= 2 hours); 2.30 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
           "fee": "yes",
-          "fee:amount:1_hour": "£1.40 GBP",
-          "fee:amount:2_hour": "£2.80 GBP",
-          "fee:amount:3_hour": "£4.20 GBP",
-          "fee:amount:maximum": "£5.00 GBP",
-          "fee:conditional": "£2.20 GBP @ Mo-Su,PH 18:30-05:00",
           "motorcycle": "yes",
           "name": "Westwick Street",
+          "note": "Daytime charges 05:00-18:30, evening charge 18:30-05:00 (evening tickets valid until 09:00 the next day). Stays that cross 18:30 pay both charges.",
           "opening_hours": "24/7",
           "operator": "Norwich City Council",
           "park_ride": "no",
           "parking": "surface",
-          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/westwick-street-car-park",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/westwick-street-car-park"
         },
         "center": [
           1.2874828,
@@ -591,21 +589,94 @@
       "type": "Feature",
       "properties": {
         "osm_type": "way",
+        "osm_id": 100655903,
+        "tags": {
+          "access": "yes",
+          "addr:city": "Norwich",
+          "addr:country": "GB",
+          "addr:postcode": "NR3 3DN",
+          "addr:street": "Chatham Street",
+          "amenity": "parking",
+          "capacity": "80",
+          "charge:conditional": "7.40 GBP @ (stay > 5 hours); 7.30 GBP @ (stay <= 5 hours); 6.80 GBP @ (stay <= 4 hours); 5.00 GBP @ (stay <= 3 hours); 3.30 GBP @ (stay <= 2 hours); 2.30 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-05:00)",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "motorcycle": "yes",
+          "name": "Saint Crispins",
+          "note": "Daytime charges 05:00-18:30, evening charge 18:30-05:00 (evening tickets valid until 09:00 the next day). Stays that cross 18:30 pay both charges.",
+          "opening_hours": "24/7",
+          "operator": "Norwich City Council",
+          "park_ride": "no",
+          "parking": "surface",
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/st-crispins-car-park",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/st-crispins-car-park"
+        },
+        "center": [
+          1.29160765,
+          52.6356891
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2913725,
+              52.6354516
+            ],
+            [
+              1.2917028,
+              52.6354508
+            ],
+            [
+              1.2918628,
+              52.635466
+            ],
+            [
+              1.2918333,
+              52.6359235
+            ],
+            [
+              1.2913525,
+              52.6359274
+            ],
+            [
+              1.2913558,
+              52.6358122
+            ],
+            [
+              1.2913725,
+              52.6354516
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
         "osm_id": 105805351,
         "tags": {
           "access": "yes",
           "amenity": "parking",
+          "charge:conditional": "8.00 GBP @ (stay > 6 hours); 6.00 GBP @ (stay <= 6 hours); 5.00 GBP @ (stay <= 5 hours); 2.00 GBP @ (stay <= 4 hours)",
           "charge:motorcycle": "0 GBP",
           "fee": "yes",
           "motorcycle": "yes",
           "name": "Eaton Park (West)",
+          "note": "Charges apply Monday to Sunday 09:00-21:00, not on Christmas Day. Contactless payment only.",
           "parking": "surface",
           "payment:cash": "no",
           "payment:contactless": "yes",
           "payment:credit_cards": "yes",
           "payment:debit_cards": "yes",
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/eaton-park-car-parks",
           "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
-          "surface": "asphalt"
+          "surface": "asphalt",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/eaton-park-car-parks"
         },
         "center": [
           1.2522514,
@@ -677,12 +748,16 @@
         "tags": {
           "access": "yes",
           "amenity": "parking",
+          "charge:conditional": "8.00 GBP @ (stay > 6 hours); 6.00 GBP @ (stay <= 6 hours); 5.00 GBP @ (stay <= 5 hours); 2.00 GBP @ (stay <= 4 hours)",
           "charge:motorcycle": "0 GBP",
           "fee": "yes",
           "motorcycle": "yes",
           "name": "Eaton Park (East)",
+          "note": "Charges apply Monday to Sunday 09:00-21:00, not on Christmas Day. Contactless payment only.",
           "parking": "surface",
-          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/eaton-park-car-parks",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/eaton-park-car-parks"
         },
         "center": [
           1.2609387,
@@ -743,22 +818,19 @@
           "addr:street": "Golden Dog Lane",
           "amenity": "parking",
           "capacity": "94",
+          "charge:conditional": "10.00 GBP @ (stay > 5 hours); 9.50 GBP @ (stay <= 5 hours); 7.60 GBP @ (stay <= 4 hours); 5.70 GBP @ (stay <= 3 hours); 3.90 GBP @ (stay <= 2 hours); 2.30 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
           "fee": "yes",
-          "fee:amount:1_hour": "£1.50 GBP",
-          "fee:amount:2_hour": "£3.00 GBP",
-          "fee:amount:3_hour": "£4.50 GBP",
-          "fee:amount:4_hour": "£6.00 GBP",
-          "fee:amount:5_hour": "£8.00 GBP",
-          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
-          "fee:amount:maximum": "£8.00 GBP",
           "motorcycle": "yes",
           "name": "Colegate Car Park",
+          "note": "Daytime charges 05:00-18:30, evening charge 18:30-05:00 (evening tickets valid until 09:00 the next day). Stays that cross 18:30 pay both charges.",
           "opening_hours": "24/7",
           "operator": "Norwich City Council",
           "park_ride": "no",
           "parking": "surface",
-          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/colegate-car-park",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/colegate-car-park"
         },
         "center": [
           1.29596345,
@@ -871,22 +943,19 @@
           "addr:street": "Elm Hill",
           "amenity": "parking",
           "capacity": "50",
+          "charge:conditional": "22.40 GBP @ (stay > 5 hours); 12.30 GBP @ (stay <= 5 hours); 9.90 GBP @ (stay <= 4 hours); 7.30 GBP @ (stay <= 3 hours); 4.90 GBP @ (stay <= 2 hours); 2.50 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
           "fee": "yes",
-          "fee:amount:1_hour": "£1.60 GBP",
-          "fee:amount:2_hour": "£3.20 GBP",
-          "fee:amount:3_hour": "£4.80 GBP",
-          "fee:amount:4_hour": "£6.40 GBP",
-          "fee:amount:5_hour": "£8.00 GBP",
-          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
-          "fee:amount:maximum": "£15.00 GBP",
           "motorcycle": "yes",
           "name": "Monastery Court",
+          "note": "Daytime charges 05:00-18:30, evening charge 18:30-05:00 (evening tickets valid until 09:00 the next day). Stays that cross 18:30 pay both charges.",
           "opening_hours": "24/7",
           "operator": "Norwich City Council",
           "park_ride": "no",
           "parking": "surface",
-          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/monastery-court-car-park",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/monastery-court-car-park"
         },
         "center": [
           1.2963696,
@@ -1051,22 +1120,19 @@
           "addr:street": "Pottergate",
           "amenity": "parking",
           "capacity": "27",
+          "charge:conditional": "22.90 GBP @ (stay > 5 hours); 12.60 GBP @ (stay <= 5 hours); 10.10 GBP @ (stay <= 4 hours); 7.60 GBP @ (stay <= 3 hours); 5.00 GBP @ (stay <= 2 hours); 2.60 GBP @ (stay <= 1 hour); 3.50 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
           "fee": "yes",
-          "fee:amount:1_hour": "£2.00 GBP",
-          "fee:amount:2_hour": "£4.00 GBP",
-          "fee:amount:3_hour": "£6.00 GBP",
-          "fee:amount:4_hour": "£8.00 GBP",
-          "fee:amount:5_hour": "£8.50 GBP",
-          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
-          "fee:amount:maximum": "£15.00 GBP",
           "motorcycle": "yes",
           "name": "Pottergate",
+          "note": "Daytime charges 05:00-18:30, evening charge 18:30-05:00 (evening tickets valid until 09:00 the next day). Stays that cross 18:30 pay both charges.",
           "opening_hours": "24/7",
           "operator": "Norwich City Council",
           "park_ride": "no",
           "parking": "surface",
-          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/pottergate-car-park",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/pottergate-car-park"
         },
         "center": [
           1.29049125,
@@ -1116,24 +1182,20 @@
           "amenity": "parking",
           "capacity": "17",
           "capacity:disabled": "1",
+          "charge:conditional": "22.40 GBP @ (stay > 5 hours); 12.30 GBP @ (stay <= 5 hours); 9.90 GBP @ (stay <= 4 hours); 7.40 GBP @ (stay <= 3 hours); 4.90 GBP @ (stay <= 2 hours); 2.50 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
           "fee": "yes",
-          "fee:amount:1_hour": "£2.00 GBP",
-          "fee:amount:2_hour": "£4.00 GBP",
-          "fee:amount:3_hour": "£6.00 GBP",
-          "fee:amount:4_hour": "£8.00 GBP",
-          "fee:amount:5_hour": "£8.50 GBP",
-          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
-          "fee:amount:maximum": "£15.00 GBP",
           "motorcycle": "yes",
           "name": "Chapelfield East",
+          "note": "Daytime charges 05:00-18:30, evening charge 18:30-05:00 (evening tickets valid until 09:00 the next day). Stays that cross 18:30 pay both charges.",
           "opening_hours": "24/7",
           "operator": "Norwich City Council",
           "park_ride": "no",
           "parking": "surface",
           "payment:coins": "yes",
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/chapel-field-east-car-park",
           "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
-          "website": "https://www.norwich.gov.uk/directory_record/853/chapelfield_east_car_park_nr1_3sh"
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/chapel-field-east-car-park"
         },
         "center": [
           1.28908395,
@@ -1211,22 +1273,19 @@
           "amenity": "parking",
           "capacity": "66",
           "capacity:disabled": "3",
+          "charge:conditional": "9.70 GBP @ (stay > 5 hours); 9.60 GBP @ (stay <= 5 hours); 7.70 GBP @ (stay <= 4 hours); 5.80 GBP @ (stay <= 3 hours); 3.90 GBP @ (stay <= 2 hours); 2.30 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
           "fee": "yes",
-          "fee:amount:1_hour": "£1.40 GBP",
-          "fee:amount:2_hour": "£2.80 GBP",
-          "fee:amount:3_hour": "£4.20 GBP",
-          "fee:amount:4_hour": "£5.60 GBP",
-          "fee:amount:5_hour": "£6.50 GBP",
-          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
-          "fee:amount:maximum": "£8.00 GBP",
           "motorcycle": "yes",
           "name": "Queens Road Car Park",
+          "note": "Daytime charges 05:00-18:30, evening charge 18:30-05:00 (evening tickets valid until 09:00 the next day). Stays that cross 18:30 pay both charges.",
           "opening_hours": "24/7",
           "operator": "Norwich City Council",
           "park_ride": "no",
           "parking": "surface",
-          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/queens-road-car-park",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/queens-road-car-park"
         },
         "center": [
           1.2958761,
@@ -1278,13 +1337,16 @@
         "tags": {
           "access": "yes",
           "amenity": "parking",
+          "charge:conditional": "7.80 GBP @ (stay > 5 hours); 7.40 GBP @ (stay <= 5 hours); 6.90 GBP @ (stay <= 4 hours); 5.10 GBP @ (stay <= 3 hours); 3.30 GBP @ (stay <= 2 hours); 2.30 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
           "description": "Parking in on the ground floor",
           "fee": "yes",
           "layer": "-1",
           "motorcycle": "yes",
           "name": "Barn Road Car Park",
+          "note": "Daytime charges 05:00-18:30, evening charge 18:30-05:00 (evening tickets valid until 09:00 the next day). Stays that cross 18:30 pay both charges.",
           "operator": "Norwich City Council",
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/barn-road-car-park",
           "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
           "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/barn-road-car-park"
         },
