@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "relation_id": 172506,
-  "tag_filter": "[\"amenity\"=\"motorcycle_parking\"]",
-  "osm_timestamp": "2026-12-12T15:27:36Z",
+  "tag_filter": "[\"amenity\"=\"motorcycle_parking\"] + [\"amenity\"=\"parking\"][\"motorcycle\"=\"yes\"]",
+  "osm_timestamp": "2026-12-12T17:37:09Z",
   "source": "overpass",
   "source_url": "https://overpass-api.de/api/interpreter",
   "features": [
@@ -23,7 +23,8 @@
         "center": [
           1.2988866,
           52.6305956
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Point",
@@ -42,12 +43,14 @@
           "amenity": "motorcycle_parking",
           "capacity": "34",
           "fixme": "The council motorcycle parking page (checked 2026-12-12) no longer lists St Giles, and the car park page shows charges with no motorcycle exemption. Check on site whether motorcycles still park free and how many spaces there are.",
-          "name": "Saint Giles Multistorey"
+          "name": "Saint Giles Multistorey",
+          "source": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/st-giles-multi-storey-car-park"
         },
         "center": [
           1.2904757,
           52.6296069
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Point",
@@ -74,7 +77,8 @@
         "center": [
           1.2916386,
           52.6280667
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Point",
@@ -100,7 +104,8 @@
         "center": [
           1.2961041,
           52.6271216
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Point",
@@ -128,7 +133,8 @@
         "center": [
           1.2507027,
           52.6076105
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Point",
@@ -150,12 +156,14 @@
           "covered": "no",
           "fee": "no",
           "name": "Sportspark",
-          "parking": "surface"
+          "parking": "surface",
+          "source": "https://assets.uea.ac.uk/f/185167/x/b95c4c68fa/university_vehicle_regulations_february-2019-v4.pdf"
         },
         "center": [
           1.2406297,
           52.6250596
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Point",
@@ -180,7 +188,8 @@
         "center": [
           1.2932814,
           52.6523193
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Point",
@@ -207,7 +216,8 @@
         "center": [
           1.3059657,
           52.6255898
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Point",
@@ -234,13 +244,1089 @@
         "center": [
           1.2861173,
           52.6320594
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
           1.2861173,
           52.6320594
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 27752427,
+        "tags": {
+          "access": "yes",
+          "amenity": "parking",
+          "capacity": "187",
+          "capacity:disabled": "4",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "fee:amount:1_hour": "£1.40 GBP",
+          "fee:amount:2_hour": "£2.80 GBP",
+          "fee:amount:3_hour": "£4.20 GBP",
+          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
+          "fee:amount:maximum": "£5.40 GBP",
+          "motorcycle": "yes",
+          "name": "Rouen Road",
+          "operator": "Norwich City Council",
+          "park_ride": "no",
+          "parking": "surface",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+        },
+        "center": [
+          1.2996644000000002,
+          52.6247032
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2990079,
+              52.6251207
+            ],
+            [
+              1.2994188,
+              52.6252363
+            ],
+            [
+              1.3003209,
+              52.6241756
+            ],
+            [
+              1.2998022,
+              52.6241701
+            ],
+            [
+              1.2990079,
+              52.6251207
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 28050389,
+        "tags": {
+          "access": "yes",
+          "addr:city": "Norwich",
+          "addr:country": "GB",
+          "addr:parentstreet": "Theatre Street",
+          "addr:postcode": "NR2 1RG",
+          "addr:street": "The Chantry",
+          "amenity": "parking",
+          "capacity": "90",
+          "capacity:disabled": "4",
+          "charge": "£2.00 GBP / hour;£8.50 GBP/5 hours",
+          "charge:conditional": "£2.20 GBP @ Mo-Su,PH 18:30-09:00",
+          "charge:maximum": "£15.00 GBP",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "motorcycle": "yes",
+          "name": "Chantry",
+          "opening_hours": "24/7",
+          "operator": "Norwich City Council",
+          "park_ride": "no",
+          "parking": "surface",
+          "payment:apple_pay": "yes",
+          "payment:coins": "yes",
+          "payment:contactless": "yes",
+          "payment:google_pay": "yes",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "surface": "asphalt",
+          "website": "https://www.norwich.gov.uk/directory_record/852/chantry_car_park_nr2_1rg"
+        },
+        "center": [
+          1.2915037,
+          52.626778200000004
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2917304,
+              52.6270165
+            ],
+            [
+              1.2918766,
+              52.626983
+            ],
+            [
+              1.2918036,
+              52.626867
+            ],
+            [
+              1.2919543,
+              52.6268315
+            ],
+            [
+              1.2918075,
+              52.6267222
+            ],
+            [
+              1.2915735,
+              52.626555
+            ],
+            [
+              1.2914171,
+              52.6264526
+            ],
+            [
+              1.2913571,
+              52.6264735
+            ],
+            [
+              1.2913066,
+              52.6264903
+            ],
+            [
+              1.2912141,
+              52.6265251
+            ],
+            [
+              1.2911859,
+              52.6265316
+            ],
+            [
+              1.2910867,
+              52.6265704
+            ],
+            [
+              1.2910585,
+              52.6265802
+            ],
+            [
+              1.2910531,
+              52.6266005
+            ],
+            [
+              1.2910719,
+              52.6266388
+            ],
+            [
+              1.2911041,
+              52.6266787
+            ],
+            [
+              1.2911631,
+              52.6268798
+            ],
+            [
+              1.2912221,
+              52.6269701
+            ],
+            [
+              1.2912764,
+              52.6270642
+            ],
+            [
+              1.2912967,
+              52.6271038
+            ],
+            [
+              1.291356,
+              52.6270931
+            ],
+            [
+              1.2917304,
+              52.6270165
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 98326547,
+        "tags": {
+          "access": "yes",
+          "addr:city": "Norwich",
+          "addr:country": "GB",
+          "addr:postcode": "NR2 4SZ",
+          "addr:street": "Westwick Street",
+          "amenity": "parking",
+          "capacity": "107",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "fee:amount:1_hour": "£1.40 GBP",
+          "fee:amount:2_hour": "£2.80 GBP",
+          "fee:amount:3_hour": "£4.20 GBP",
+          "fee:amount:maximum": "£5.00 GBP",
+          "fee:conditional": "£2.20 GBP @ Mo-Su,PH 18:30-05:00",
+          "motorcycle": "yes",
+          "name": "Westwick Street",
+          "opening_hours": "24/7",
+          "operator": "Norwich City Council",
+          "park_ride": "no",
+          "parking": "surface",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+        },
+        "center": [
+          1.2874828,
+          52.6339291
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2878434,
+              52.6342065
+            ],
+            [
+              1.2877771,
+              52.63418
+            ],
+            [
+              1.2878272,
+              52.6341339
+            ],
+            [
+              1.2877593,
+              52.6341064
+            ],
+            [
+              1.2878822,
+              52.6339847
+            ],
+            [
+              1.2878224,
+              52.6339573
+            ],
+            [
+              1.2878806,
+              52.6339033
+            ],
+            [
+              1.2878014,
+              52.6338719
+            ],
+            [
+              1.2878644,
+              52.633814
+            ],
+            [
+              1.2877732,
+              52.633776
+            ],
+            [
+              1.2875773,
+              52.6336949
+            ],
+            [
+              1.2875149,
+              52.6336686
+            ],
+            [
+              1.2872861,
+              52.6335722
+            ],
+            [
+              1.2870963,
+              52.6337698
+            ],
+            [
+              1.2870871,
+              52.6337911
+            ],
+            [
+              1.2870843,
+              52.6338016
+            ],
+            [
+              1.2870834,
+              52.633814
+            ],
+            [
+              1.2870996,
+              52.6338424
+            ],
+            [
+              1.2873858,
+              52.634127
+            ],
+            [
+              1.2874311,
+              52.6341506
+            ],
+            [
+              1.2877496,
+              52.634286
+            ],
+            [
+              1.2878142,
+              52.6342313
+            ],
+            [
+              1.2878366,
+              52.6342123
+            ],
+            [
+              1.2878434,
+              52.6342065
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 105805351,
+        "tags": {
+          "access": "yes",
+          "amenity": "parking",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "motorcycle": "yes",
+          "name": "Eaton Park (West)",
+          "parking": "surface",
+          "payment:cash": "no",
+          "payment:contactless": "yes",
+          "payment:credit_cards": "yes",
+          "payment:debit_cards": "yes",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "surface": "asphalt"
+        },
+        "center": [
+          1.2522514,
+          52.62031115
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2525569,
+              52.619687
+            ],
+            [
+              1.2524467,
+              52.620143
+            ],
+            [
+              1.2524614,
+              52.6202156
+            ],
+            [
+              1.2523227,
+              52.6208278
+            ],
+            [
+              1.2522756,
+              52.6208636
+            ],
+            [
+              1.2521128,
+              52.6209523
+            ],
+            [
+              1.252069,
+              52.6209446
+            ],
+            [
+              1.2519952,
+              52.6209155
+            ],
+            [
+              1.2519459,
+              52.6208999
+            ],
+            [
+              1.2521653,
+              52.6202805
+            ],
+            [
+              1.2523466,
+              52.61967
+            ],
+            [
+              1.2525569,
+              52.619687
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 105805357,
+        "tags": {
+          "access": "yes",
+          "amenity": "parking",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "motorcycle": "yes",
+          "name": "Eaton Park (East)",
+          "parking": "surface",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+        },
+        "center": [
+          1.2609387,
+          52.62143485
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2614139,
+              52.6213877
+            ],
+            [
+              1.2605635,
+              52.6216184
+            ],
+            [
+              1.2604846,
+              52.6216013
+            ],
+            [
+              1.2604635,
+              52.6215253
+            ],
+            [
+              1.2605254,
+              52.6214741
+            ],
+            [
+              1.2606535,
+              52.6214411
+            ],
+            [
+              1.2613228,
+              52.6212513
+            ],
+            [
+              1.2614139,
+              52.6213877
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 112186393,
+        "tags": {
+          "access": "yes",
+          "addr:city": "Norwich",
+          "addr:country": "GB",
+          "addr:postcode": "NR3 1HS",
+          "addr:street": "Golden Dog Lane",
+          "amenity": "parking",
+          "capacity": "94",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "fee:amount:1_hour": "£1.50 GBP",
+          "fee:amount:2_hour": "£3.00 GBP",
+          "fee:amount:3_hour": "£4.50 GBP",
+          "fee:amount:4_hour": "£6.00 GBP",
+          "fee:amount:5_hour": "£8.00 GBP",
+          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
+          "fee:amount:maximum": "£8.00 GBP",
+          "motorcycle": "yes",
+          "name": "Colegate Car Park",
+          "opening_hours": "24/7",
+          "operator": "Norwich City Council",
+          "park_ride": "no",
+          "parking": "surface",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+        },
+        "center": [
+          1.29596345,
+          52.633932099999996
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2959828,
+              52.6335629
+            ],
+            [
+              1.2962574,
+              52.6336235
+            ],
+            [
+              1.2962211,
+              52.6336851
+            ],
+            [
+              1.2962973,
+              52.6337
+            ],
+            [
+              1.2961993,
+              52.633896
+            ],
+            [
+              1.2962825,
+              52.6339302
+            ],
+            [
+              1.2962977,
+              52.6339364
+            ],
+            [
+              1.296275,
+              52.6340047
+            ],
+            [
+              1.2962574,
+              52.6340505
+            ],
+            [
+              1.2961819,
+              52.6342411
+            ],
+            [
+              1.296033,
+              52.6342284
+            ],
+            [
+              1.2958141,
+              52.6343013
+            ],
+            [
+              1.2957341,
+              52.6342682
+            ],
+            [
+              1.2956292,
+              52.6342634
+            ],
+            [
+              1.2956391,
+              52.6341869
+            ],
+            [
+              1.2956753,
+              52.6341153
+            ],
+            [
+              1.2958982,
+              52.6336841
+            ],
+            [
+              1.2959659,
+              52.6336965
+            ],
+            [
+              1.2959997,
+              52.6336319
+            ],
+            [
+              1.2959492,
+              52.6336214
+            ],
+            [
+              1.2959828,
+              52.6335629
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 125607903,
+        "tags": {
+          "access": "yes",
+          "addr:city": "Norwich",
+          "addr:country": "GB",
+          "addr:postcode": "NR3 1HN",
+          "addr:street": "Elm Hill",
+          "amenity": "parking",
+          "capacity": "50",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "fee:amount:1_hour": "£1.60 GBP",
+          "fee:amount:2_hour": "£3.20 GBP",
+          "fee:amount:3_hour": "£4.80 GBP",
+          "fee:amount:4_hour": "£6.40 GBP",
+          "fee:amount:5_hour": "£8.00 GBP",
+          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
+          "fee:amount:maximum": "£15.00 GBP",
+          "motorcycle": "yes",
+          "name": "Monastery Court",
+          "opening_hours": "24/7",
+          "operator": "Norwich City Council",
+          "park_ride": "no",
+          "parking": "surface",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+        },
+        "center": [
+          1.2963696,
+          52.6317301
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2962979,
+              52.6314015
+            ],
+            [
+              1.2964416,
+              52.6314628
+            ],
+            [
+              1.2964346,
+              52.631478
+            ],
+            [
+              1.29642,
+              52.6315098
+            ],
+            [
+              1.2963991,
+              52.6315757
+            ],
+            [
+              1.2962285,
+              52.6316785
+            ],
+            [
+              1.2961765,
+              52.6316555
+            ],
+            [
+              1.2960558,
+              52.6317418
+            ],
+            [
+              1.2961952,
+              52.6318297
+            ],
+            [
+              1.2961993,
+              52.6318647
+            ],
+            [
+              1.2962838,
+              52.6319119
+            ],
+            [
+              1.2967127,
+              52.6316899
+            ],
+            [
+              1.2968481,
+              52.6317866
+            ],
+            [
+              1.2967924,
+              52.6318123
+            ],
+            [
+              1.2968608,
+              52.6318664
+            ],
+            [
+              1.2969138,
+              52.6319132
+            ],
+            [
+              1.2969221,
+              52.6319245
+            ],
+            [
+              1.2967377,
+              52.6319993
+            ],
+            [
+              1.2966888,
+              52.631955
+            ],
+            [
+              1.2965359,
+              52.6320267
+            ],
+            [
+              1.2965007,
+              52.6320414
+            ],
+            [
+              1.2964631,
+              52.6320587
+            ],
+            [
+              1.2963694,
+              52.632013
+            ],
+            [
+              1.2962724,
+              52.6319675
+            ],
+            [
+              1.2961669,
+              52.6319274
+            ],
+            [
+              1.2961457,
+              52.6319216
+            ],
+            [
+              1.2960625,
+              52.6318939
+            ],
+            [
+              1.2959566,
+              52.6318777
+            ],
+            [
+              1.2958171,
+              52.6318598
+            ],
+            [
+              1.2958667,
+              52.6316945
+            ],
+            [
+              1.2959586,
+              52.631714
+            ],
+            [
+              1.296083,
+              52.6315282
+            ],
+            [
+              1.2961463,
+              52.6315439
+            ],
+            [
+              1.2962979,
+              52.6314015
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 129109308,
+        "tags": {
+          "access": "yes",
+          "addr:city": "Norwich",
+          "addr:country": "GB",
+          "addr:postcode": "NR2 1DX",
+          "addr:street": "Pottergate",
+          "amenity": "parking",
+          "capacity": "27",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "fee:amount:1_hour": "£2.00 GBP",
+          "fee:amount:2_hour": "£4.00 GBP",
+          "fee:amount:3_hour": "£6.00 GBP",
+          "fee:amount:4_hour": "£8.00 GBP",
+          "fee:amount:5_hour": "£8.50 GBP",
+          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
+          "fee:amount:maximum": "£15.00 GBP",
+          "motorcycle": "yes",
+          "name": "Pottergate",
+          "opening_hours": "24/7",
+          "operator": "Norwich City Council",
+          "park_ride": "no",
+          "parking": "surface",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+        },
+        "center": [
+          1.29049125,
+          52.629991149999995
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2906202,
+              52.6301266
+            ],
+            [
+              1.2905911,
+              52.629835
+            ],
+            [
+              1.2903623,
+              52.6298434
+            ],
+            [
+              1.2904141,
+              52.6301473
+            ],
+            [
+              1.2906202,
+              52.6301266
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 238500997,
+        "tags": {
+          "access": "yes",
+          "addr:city": "Norwich",
+          "addr:country": "GB",
+          "addr:postcode": "NR1 3SH",
+          "addr:street": "Chapel Field Road",
+          "amenity": "parking",
+          "capacity": "17",
+          "capacity:disabled": "1",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "fee:amount:1_hour": "£2.00 GBP",
+          "fee:amount:2_hour": "£4.00 GBP",
+          "fee:amount:3_hour": "£6.00 GBP",
+          "fee:amount:4_hour": "£8.00 GBP",
+          "fee:amount:5_hour": "£8.50 GBP",
+          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
+          "fee:amount:maximum": "£15.00 GBP",
+          "motorcycle": "yes",
+          "name": "Chapelfield East",
+          "opening_hours": "24/7",
+          "operator": "Norwich City Council",
+          "park_ride": "no",
+          "parking": "surface",
+          "payment:coins": "yes",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "website": "https://www.norwich.gov.uk/directory_record/853/chapelfield_east_car_park_nr1_3sh"
+        },
+        "center": [
+          1.28908395,
+          52.6270356
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2892629,
+              52.6269176
+            ],
+            [
+              1.2892744,
+              52.6269366
+            ],
+            [
+              1.2893206,
+              52.6270087
+            ],
+            [
+              1.2892572,
+              52.6270237
+            ],
+            [
+              1.2892864,
+              52.6270693
+            ],
+            [
+              1.2888984,
+              52.6271536
+            ],
+            [
+              1.2888473,
+              52.6270698
+            ],
+            [
+              1.2889138,
+              52.627055
+            ],
+            [
+              1.288979,
+              52.6270116
+            ],
+            [
+              1.2891388,
+              52.6269735
+            ],
+            [
+              1.2891989,
+              52.6269363
+            ],
+            [
+              1.2892629,
+              52.6269176
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 238501001,
+        "tags": {
+          "access": "yes",
+          "addr:city": "Norwich",
+          "addr:country": "GB",
+          "addr:postcode": "NR1 3PG",
+          "addr:street": "Queens Road",
+          "amenity": "parking",
+          "capacity": "66",
+          "capacity:disabled": "3",
+          "charge:motorcycle": "0 GBP",
+          "fee": "yes",
+          "fee:amount:1_hour": "£1.40 GBP",
+          "fee:amount:2_hour": "£2.80 GBP",
+          "fee:amount:3_hour": "£4.20 GBP",
+          "fee:amount:4_hour": "£5.60 GBP",
+          "fee:amount:5_hour": "£6.50 GBP",
+          "fee:amount:conditional": "£2.20 GBP @ Mo-Sa,PH 18:30-05:00",
+          "fee:amount:maximum": "£8.00 GBP",
+          "motorcycle": "yes",
+          "name": "Queens Road Car Park",
+          "opening_hours": "24/7",
+          "operator": "Norwich City Council",
+          "park_ride": "no",
+          "parking": "surface",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
+        },
+        "center": [
+          1.2958761,
+          52.62233395
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.297036,
+              52.6219708
+            ],
+            [
+              1.2969803,
+              52.621905
+            ],
+            [
+              1.2961324,
+              52.6222098
+            ],
+            [
+              1.2960226,
+              52.6222279
+            ],
+            [
+              1.2947162,
+              52.6226836
+            ],
+            [
+              1.2947883,
+              52.6227629
+            ],
+            [
+              1.297036,
+              52.6219708
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 1035927564,
+        "tags": {
+          "access": "yes",
+          "amenity": "parking",
+          "charge:motorcycle": "0 GBP",
+          "description": "Parking in on the ground floor",
+          "fee": "yes",
+          "layer": "-1",
+          "motorcycle": "yes",
+          "name": "Barn Road Car Park",
+          "operator": "Norwich City Council",
+          "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/barn-road-car-park"
+        },
+        "center": [
+          1.28628285,
+          52.6321193
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2869546,
+              52.632067
+            ],
+            [
+              1.2859244,
+              52.6324089
+            ],
+            [
+              1.2856111,
+              52.6319881
+            ],
+            [
+              1.2857924,
+              52.6319342
+            ],
+            [
+              1.2859559,
+              52.6318965
+            ],
+            [
+              1.2862045,
+              52.6318297
+            ],
+            [
+              1.2869546,
+              52.632067
+            ]
+          ]
         ]
       }
     },
@@ -257,12 +1343,14 @@
           "description": "Unmarked spaces with wall tethers",
           "fee": "no",
           "name": "St Peters Street",
-          "parking": "surface"
+          "parking": "surface",
+          "source": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
         },
         "center": [
           1.2923334999999998,
           52.62819275
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Polygon",
@@ -317,7 +1405,8 @@
         "center": [
           1.28937985,
           52.62760755
-        ]
+        ],
+        "kind": "motorcycle_parking"
       },
       "geometry": {
         "type": "Polygon",
