@@ -71,10 +71,11 @@ function popupFor(feature) {
   const moto = motorcycleCharge(t);
   if (moto === "free") line(t.fee === "yes" ? "Free for motorcycles (cars pay)" : "Free for motorcycles");
   else if (moto === "paid") line(`Motorcycles pay: ${t["charge:motorcycle"]}`);
+  // A car park's fee tag is about cars, so it says nothing about what motorcycles pay.
+  else if (carPark) line(t.fee === "yes" ? "Cars pay; cost for motorcycles not recorded" : "Cost for motorcycles: not recorded");
   else if (t.fee === "no") line("Free");
   else if (t.fee === "yes") line("Fee: yes" + (t.charge ? ` (${t.charge})` : ""));
   else if (t.fee) line(`Fee: ${t.fee}`);
-  else if (carPark) line("Cost for motorcycles: not recorded");
   if (t.motorcycle_parking) line(`Stands/rails: ${t.motorcycle_parking.replace(/_/g, " ")}`);
   if (t.access && t.access !== "yes") line(`Access: ${t.access}`);
   if (t.note) line(`Note: ${t.note}`);
@@ -158,9 +159,11 @@ L.DomEvent.disableScrollPropagation(listEl);
 
 // charge:motorcycle first (zero is free, anything else is paid), then the OSM fee tag:
 // fee=no is free, fee=yes (or a price) is paid; no tag means nobody recorded it.
-function costOf(tags) {
+// In a car park, fee is what cars pay: without charge:motorcycle the motorcycle cost is unknown.
+function costOf(tags, carPark) {
   const moto = motorcycleCharge(tags);
   if (moto) return moto === "free" ? "Free" : "Paid";
+  if (carPark) return null;
   if (tags.fee === "no") return "Free";
   if (tags.fee) return "Paid";
   return null;
@@ -225,7 +228,7 @@ function updateList() {
     } else {
       cell(row, t.capacity || null, "Number of spaces not recorded");
     }
-    cell(row, costOf(t), "Cost not recorded");
+    cell(row, costOf(t, isCarPark(f)), isCarPark(f) ? "Cost for motorcycles not recorded" : "Cost not recorded");
     const open = () => {
       if (narrow.matches) setListOpen(false);
       const marker = markers.get(f);
