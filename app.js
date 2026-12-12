@@ -184,10 +184,9 @@ function updateList() {
   listToggle.textContent = `${listOpen ? "▾" : "▸"} ${n} ${n === 1 ? "place" : "places"} in view`;
   if (!listOpen) return;
   listBody.replaceChildren();
-  inView.forEach(({ f }, i) => {
+  for (const { f } of inView) {
     const t = f.properties.tags;
     const row = el("tr");
-    row.appendChild(el("td", `${i + 1}.`, { class: "num" }));
     // The name is a real button so it looks clickable and works from the keyboard.
     // The whole row is clickable too, for a bigger target on phones.
     const nameCell = row.appendChild(el("td"));
@@ -209,7 +208,7 @@ function updateList() {
     };
     row.addEventListener("click", open);
     listBody.appendChild(row);
-  });
+  }
 }
 map.on("moveend", updateList);
 window.addEventListener("resize", placeList);

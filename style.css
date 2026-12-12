@@ -37,8 +37,7 @@ body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; 
 }
 #list td { padding: 4px 10px; border-top: 1px solid #e3e3e3; cursor: pointer; }
 #list tbody tr:hover td, #list tbody tr:focus td { background: #eef3fb; }
-#list th:nth-child(n + 3), #list td:nth-child(n + 3) { text-align: right; white-space: nowrap; width: 1%; }
-#list .num { width: 1%; padding-right: 0; color: #555; text-align: right; font-variant-numeric: tabular-nums; }
+#list th:not(:first-child), #list td:not(:first-child) { text-align: right; white-space: nowrap; width: 1%; }
 #list button.name {
   padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer;
   color: #0b5cad; text-decoration: underline; text-underline-offset: 2px;
