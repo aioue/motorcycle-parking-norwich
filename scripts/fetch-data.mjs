@@ -76,6 +76,12 @@ console.log(
   `Got ${geojson.features.length} features from ${source} (${endpoint}), data as of ${geojson.osm_timestamp}; ` +
     `same spots as the saved copy: ${JSON.stringify(existing?.features) === JSON.stringify(geojson.features)}`,
 );
+{
+  const ids = (fc) => new Set((fc?.features ?? []).map((f) => `${f.properties.osm_type}/${f.properties.osm_id}`));
+  const now = ids(geojson), saved = ids(existing);
+  const missing = [...saved].filter((i) => !now.has(i)), extra = [...now].filter((i) => !saved.has(i));
+  if (missing.length || extra.length) console.log(`Not in this result: ${missing.join(" ") || "none"}. New in this result: ${extra.join(" ") || "none"}`);
+}
 const sameArea =
   existing && existing.relation_id === config.relationId && existing.tag_filter === config.tagFilter;
 if (geojson.features.length === 0 && existing && existing.features?.length > 0 && sameArea) {
