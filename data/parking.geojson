@@ -2,7 +2,9 @@
   "type": "FeatureCollection",
   "relation_id": 172506,
   "tag_filter": "[\"amenity\"=\"motorcycle_parking\"]",
-  "osm_timestamp": "2026-12-12T14:20:36Z",
+  "osm_timestamp": "2026-12-12T14:57:06Z",
+  "source": "overpass",
+  "source_url": "https://overpass.atownsend.org.uk/api/interpreter",
   "features": [
     {
       "type": "Feature",
@@ -13,8 +15,10 @@
           "amenity": "motorcycle_parking",
           "capacity": "6",
           "covered": "no",
+          "fee": "no",
           "name": "Tombland",
-          "note": "Unmarked bays. Informal motorcycle parking is also available on cobbled area."
+          "note": "Unmarked bays. Informal motorcycle parking is also available on cobbled area.",
+          "source": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich"
         },
         "center": [
           1.2988866,
