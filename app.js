@@ -17,7 +17,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
 
-// "Add missing parking" opens the OSM editor at the spot the map is showing.
+// The "OpenStreetMap" link opens the OSM editor at the spot the map is showing, to add a missing spot.
 function updateAddLink() {
   const c = map.getCenter();
   const z = Math.max(16, Math.min(19, map.getZoom()));
@@ -28,6 +28,8 @@ updateAddLink();
 
 // ---- Features ----
 let layer = null;
+let shown = null; // the FeatureCollection on the map, for the list
+let markers = new Map(); // feature -> its marker, so a list row can open the popup
 let shownKey = "";
 let userMoved = false; // once the person pans or zooms, new data must not move the map
 for (const ev of ["mousedown", "touchstart", "wheel", "keydown"]) {
@@ -76,6 +78,7 @@ function popupFor(feature) {
 
 function buildLayer(geojson) {
   const group = L.featureGroup();
+  markers = new Map();
   for (const f of geojson.features) {
     const [lon, lat] = f.properties.center;
     const popup = () => popupFor(f);
@@ -92,9 +95,10 @@ function buildLayer(geojson) {
       iconAnchor: [15, 15],
       popupAnchor: [0, -15],
     });
-    L.marker([lat, lon], { icon, title: f.properties.tags.name || "Motorcycle parking" })
+    const marker = L.marker([lat, lon], { icon, title: f.properties.tags.name || "Motorcycle parking" })
       .bindPopup(popup)
       .addTo(group);
+    markers.set(f, marker);
   }
   return group;
 }
@@ -105,6 +109,7 @@ function show(geojson, source) {
     if (layer) layer.remove();
     layer = buildLayer(geojson).addTo(map);
     shownKey = key;
+    shown = geojson;
     if (geojson.features.length && !userMoved) {
       map.fitBounds(layer.getBounds(), { padding: [50, 50], maxZoom: 17 });
     }
@@ -118,7 +123,90 @@ function show(geojson, source) {
     const when = d && !isNaN(d) ? d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "unknown date";
     statusEl.textContent = `${places} · saved copy from ${when}`;
   }
+  updateList();
 }
+
+// ---- List of the spots in view ----
+// Sits under the title card. Open by default on wide screens; on phones it starts folded
+// so it does not hide the map, and folds again after a row is tapped.
+const listEl = document.getElementById("list");
+const listToggle = document.getElementById("list-toggle");
+const listBody = listEl.querySelector("tbody");
+const narrow = window.matchMedia("(max-width: 600px)");
+let listOpen = !narrow.matches;
+listEl.classList.toggle("collapsed", !listOpen);
+
+function placeList() {
+  const card = document.getElementById("card");
+  listEl.style.top = card.offsetTop + card.offsetHeight + 8 + "px";
+}
+
+function setListOpen(open) {
+  listOpen = open;
+  listEl.classList.toggle("collapsed", !open);
+  listToggle.setAttribute("aria-expanded", String(open));
+  updateList();
+}
+listToggle.addEventListener("click", () => setListOpen(!listOpen));
+L.DomEvent.disableClickPropagation(listEl);
+L.DomEvent.disableScrollPropagation(listEl);
+
+// OSM fee tag: fee=no is free, fee=yes (or a price) is paid; no tag means nobody recorded it.
+function costOf(tags) {
+  if (tags.fee === "no") return "Free";
+  if (tags.fee) return "Paid";
+  return null;
+}
+
+function cell(row, text, title) {
+  const td = el("td", text ?? "?");
+  if (text == null) {
+    td.className = "unknown";
+    td.title = title;
+  }
+  row.appendChild(td);
+}
+
+function updateList() {
+  if (!shown || !shown.features.length) {
+    listEl.hidden = true;
+    return;
+  }
+  listEl.hidden = false;
+  placeList();
+  const bounds = map.getBounds();
+  const centre = map.getCenter();
+  const inView = shown.features
+    .map((f) => ({ f, ll: L.latLng(f.properties.center[1], f.properties.center[0]) }))
+    .filter(({ ll }) => bounds.contains(ll))
+    .sort((a, b) => centre.distanceTo(a.ll) - centre.distanceTo(b.ll)); // nearest the middle first
+  const n = inView.length;
+  listToggle.textContent = `${listOpen ? "▾" : "▸"} ${n} ${n === 1 ? "place" : "places"} in view`;
+  if (!listOpen) return;
+  listBody.replaceChildren();
+  for (const { f } of inView) {
+    const t = f.properties.tags;
+    const row = el("tr", null, { tabindex: "0" });
+    cell(row, t.name || null, "No name in OpenStreetMap");
+    if (!t.name) row.firstChild.textContent = "Unnamed";
+    cell(row, t.capacity || null, "Number of spaces not recorded");
+    cell(row, costOf(t), "Cost not recorded");
+    const open = () => {
+      if (narrow.matches) setListOpen(false);
+      const marker = markers.get(f);
+      if (!marker) return;
+      // Zoom to street level: in the city centre the markers overlap at the opening zoom.
+      userMoved = true;
+      map.setView(marker.getLatLng(), Math.max(map.getZoom(), 17));
+      marker.openPopup();
+    };
+    row.addEventListener("click", open);
+    row.addEventListener("keydown", (e) => e.key === "Enter" && open());
+    listBody.appendChild(row);
+  }
+}
+map.on("moveend", updateList);
+window.addEventListener("resize", placeList);
 
 // ---- Load: saved copy first so the map appears at once, then live data ----
 let haveSnapshot = false;

@@ -2,7 +2,7 @@
 
 A full-screen map of motorcycle parking in Norwich, UK: https://aioue.net/motorcycle-parking-norwich/
 
-Tap a spot to see its details, how to get there, and how to fix it.
+Tap a spot to see its details, how to get there, and how to fix it. The box under the title lists the spots in the part of the map you are looking at, with their spaces and cost.
 
 ## Where the data comes from
 
@@ -15,7 +15,7 @@ Map data is © OpenStreetMap contributors, available under the [Open Database Li
 ## Fix a mistake or add a missing spot
 
 1. Make a free account at [openstreetmap.org](https://www.openstreetmap.org/user/new).
-2. To fix a spot, tap it on the map, then tap "Edit". To add a spot, tap "Add missing parking" in the title box. The editor opens where the map was looking.
+2. To fix a spot, tap it on the map, then tap "Edit". To add a spot, tap "OpenStreetMap" in the title box. The editor opens where the map was looking.
 3. The editor is called iD. To add a spot, choose "Point" or "Area", then search for the "Motorcycle Parking" preset.
 4. Fill in what you know. Useful details and their tag names:
    - Number of spaces: `capacity`
@@ -44,12 +44,16 @@ The page works before step 4, because it asks for live data when it opens. Step 
 
 To map something else, change `tagFilter` in `config.js`. For example, `["amenity"="bicycle_parking"]` shows bicycle parking.
 
-If you do not want to fork anything, the quickest way is [overpass-turbo.eu](https://overpass-turbo.eu). Open the Wizard and type `amenity=motorcycle_parking in <your city>`, then run it.
+If you do not want to fork anything, open this link and change `Norwich` at the end to your city. Use `+` for spaces, for example `Milton+Keynes`.
+
+https://overpass-turbo.eu/?R&w=amenity=motorcycle_parking+in+Norwich
+
+The map shows the results straight away. Click "Run" to load them again after you move the map.
 
 ## How it works
 
 - `index.html`, `style.css`: the page.
-- `app.js`: draws the map, markers, popups, the title box and the location button.
+- `app.js`: draws the map, markers, popups, the title box, the list of places in view and the location button.
 - `config.js`: the settings. The only file a forker needs to change.
 - `overpass.js`: builds the Overpass query, tries three servers in turn, ignores answers that are not JSON, and converts the result to GeoJSON.
 - `scripts/fetch-data.mjs`: saves the data to `data/parking.geojson`. Needs Node 20 or newer and no packages. It refuses to replace a non-empty saved copy with zero results for the same place.
@@ -67,4 +71,4 @@ Then open http://localhost:8000. Opening `index.html` directly from disk does no
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). Leaflet has its own licence in `vendor/leaflet/LICENSE`. The map data is not MIT. It is © OpenStreetMap contributors and available under the ODbL.
+The code is under the [MIT licence](LICENSE). Leaflet has its own licence in `vendor/leaflet/LICENSE`. `assets/osm-favicon-32.png` is the OpenStreetMap logo, a trademark of the OpenStreetMap Foundation, used only to link to OpenStreetMap. The map data is not MIT. It is © OpenStreetMap contributors and available under the ODbL.

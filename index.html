@@ -15,9 +15,18 @@
     <h1 id="title">Motorcycle parking</h1>
     <p id="status">Loading...</p>
     <p class="links">
-      <a id="about-link" href="#">About / add a spot</a>
-      <a id="add-link" href="#" target="_blank" rel="noopener">Add missing parking</a>
+      <a id="about-link" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><rect x="7" y="7" width="2" height="5" fill="#fff"/><circle cx="8" cy="4.6" r="1.1" fill="#fff"/></svg>ABOUT / HOW TO ADD A SPOT</a>
+      <a id="add-link" href="#" target="_blank" rel="noopener" title="Edit OpenStreetMap here"><img class="icon" src="assets/osm-favicon-32.png" alt="">OpenStreetMap</a>
     </p>
+  </div>
+  <div id="list" hidden>
+    <button id="list-toggle" type="button" aria-expanded="true"></button>
+    <div id="list-scroll">
+      <table>
+        <thead><tr><th>Name</th><th>Spaces</th><th>Cost</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </div>
   <script src="vendor/leaflet/leaflet.js"></script>
   <script type="module" src="app.js"></script>
