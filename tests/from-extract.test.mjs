@@ -94,6 +94,20 @@ test("findBoundary", () => {
   assert.equal(findBoundary(boundaryFc, 172506).type, "Polygon");
   assert.throws(() => findBoundary(boundaryFc, 1));
 });
+test("convertFeature: an osmium MultiPolygon area (one closed way) becomes a Polygon", () => {
+  const ring = [[1.2922, 52.6281], [1.2924, 52.6281], [1.2924, 52.6283], [1.2922, 52.6283], [1.2922, 52.6281]];
+  const out = convertFeature({
+    type: "Feature",
+    properties: { "@type": "way", "@id": 1563557728, amenity: "motorcycle_parking", name: "St Peters Street" },
+    geometry: { type: "MultiPolygon", coordinates: [[ring]] },
+  });
+  assert.ok(out, "area was dropped");
+  assert.equal(out.geometry.type, "Polygon");
+  assert.deepEqual(out.geometry.coordinates, [ring]);
+  assert.equal(out.properties.osm_type, "way");
+  assert.equal(out.properties.osm_id, 1563557728);
+});
+
 test("convertFeature: same shape as overpass.js", () => {
   assert.deepEqual(convertFeature(hits[0]), {
     type: "Feature",

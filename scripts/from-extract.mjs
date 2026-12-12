@@ -136,6 +136,11 @@ export function convertFeature(f) {
     geometry = { type: "Point", coordinates: properties.center };
   } else if (g.type === "Polygon") {
     geometry = { type: "Polygon", coordinates: [g.coordinates[0]] }; // outer ring only, like overpass.js
+  } else if (g.type === "MultiPolygon" && g.coordinates.length > 0) {
+    // osmium export writes every area as a MultiPolygon, even one made from a single closed
+    // way. Without this branch areas were dropped (9 of 11 Norwich spots in CI, 2026-12-12).
+    // Outer ring of the first polygon only, like overpass.js.
+    geometry = { type: "Polygon", coordinates: [g.coordinates[0][0]] };
   } else if (g.type === "Point" || g.type === "LineString") {
     geometry = g;
   } else {
