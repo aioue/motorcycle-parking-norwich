@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "relation_id": 172506,
   "tag_filter": "[\"amenity\"=\"motorcycle_parking\"] + [\"amenity\"=\"parking\"][\"motorcycle\"=\"yes\"]",
-  "osm_timestamp": "2026-12-12T17:50:20Z",
+  "osm_timestamp": "2026-12-12T17:56:25Z",
   "source": "overpass",
   "source_url": "https://overpass-api.de/api/interpreter",
   "features": [
@@ -31,32 +31,6 @@
         "coordinates": [
           1.2988866,
           52.6305956
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "osm_type": "node",
-        "osm_id": 849413386,
-        "tags": {
-          "amenity": "motorcycle_parking",
-          "capacity": "34",
-          "fixme": "The council motorcycle parking page (checked 2026-12-12) no longer lists St Giles, and the car park page shows charges with no motorcycle exemption. Check on site whether motorcycles still park free and how many spaces there are.",
-          "name": "Saint Giles Multistorey",
-          "source": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/st-giles-multi-storey-car-park"
-        },
-        "center": [
-          1.2904757,
-          52.6296069
-        ],
-        "kind": "motorcycle_parking"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          1.2904757,
-          52.6296069
         ]
       }
     },
@@ -224,34 +198,6 @@
         "coordinates": [
           1.3059657,
           52.6255898
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "osm_type": "node",
-        "osm_id": 10750365412,
-        "tags": {
-          "amenity": "motorcycle_parking",
-          "capacity": "147",
-          "covered": "yes",
-          "fee": "no",
-          "name": "Barn Road Car Park",
-          "note": "Shared with cars. Motorcycles free.",
-          "source": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich;https://www.norwich.gov.uk/parking/find-car-parking-norwich/barn-road-car-park"
-        },
-        "center": [
-          1.2861173,
-          52.6320594
-        ],
-        "kind": "motorcycle_parking"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          1.2861173,
-          52.6320594
         ]
       }
     },
@@ -1111,6 +1057,79 @@
       "type": "Feature",
       "properties": {
         "osm_type": "way",
+        "osm_id": 129109304,
+        "tags": {
+          "access": "yes",
+          "addr:city": "Norwich",
+          "addr:country": "GB",
+          "addr:housename": "St Giles multi-storey",
+          "addr:postcode": "NR2 1JL",
+          "addr:street": "St Giles Street",
+          "amenity": "parking",
+          "building": "parking",
+          "capacity": "330",
+          "charge:conditional": "16.40 GBP @ (stay > 5 hours); 10.80 GBP @ (stay <= 5 hours); 8.80 GBP @ (stay <= 4 hours); 6.60 GBP @ (stay <= 3 hours); 4.40 GBP @ (stay <= 2 hours); 2.30 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-07:00)",
+          "fee": "yes",
+          "fixme": "Motorcycles probably share this car park with cars: unlike St Andrews and Rose Lane, the council page does not say 'No motorcycles'. Check on site whether motorcycles pay. An earlier point here recorded 34 motorcycle spaces.",
+          "maintenance": "salting",
+          "maxheight": "1.9",
+          "motorcycle": "yes",
+          "name": "Saint Giles",
+          "note": "Daytime charges 07:00-18:30, evening charge 18:30-07:00. Stays that cross 18:30 pay both charges.",
+          "opening_hours": "07:00-01:00",
+          "operator": "Norwich City Council",
+          "park_ride": "no",
+          "parking": "multi-storey",
+          "salting:ref": "NKE044",
+          "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/st-giles-multi-storey-car-park",
+          "website": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/st-giles-multi-storey-car-park"
+        },
+        "center": [
+          1.2908241500000002,
+          52.62959085
+        ],
+        "kind": "car_park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.2904278,
+              52.6294617
+            ],
+            [
+              1.2904532,
+              52.6297453
+            ],
+            [
+              1.2912205,
+              52.62972
+            ],
+            [
+              1.2912007,
+              52.6294995
+            ],
+            [
+              1.2911951,
+              52.6294364
+            ],
+            [
+              1.2905339,
+              52.6294577
+            ],
+            [
+              1.2904278,
+              52.6294617
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "way",
         "osm_id": 129109308,
         "tags": {
           "access": "yes",
@@ -1337,8 +1356,10 @@
         "tags": {
           "access": "yes",
           "amenity": "parking",
+          "capacity": "147",
           "charge:conditional": "7.80 GBP @ (stay > 5 hours); 7.40 GBP @ (stay <= 5 hours); 6.90 GBP @ (stay <= 4 hours); 5.10 GBP @ (stay <= 3 hours); 3.30 GBP @ (stay <= 2 hours); 2.30 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
+          "covered": "yes",
           "description": "Parking in on the ground floor",
           "fee": "yes",
           "layer": "-1",
