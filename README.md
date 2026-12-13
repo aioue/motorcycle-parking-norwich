@@ -21,7 +21,7 @@ Map data is © OpenStreetMap contributors, available under the [Open Database Li
 ## Fix a mistake or add a missing spot
 
 1. Make a free account at [openstreetmap.org](https://www.openstreetmap.org/user/new).
-2. To fix a spot, tap it on the map, then tap "Edit". To add a spot, open [openstreetmap.org/edit](https://www.openstreetmap.org/edit) and move the map to where the spot is.
+2. To fix a spot, tap it on the map, then tap "Fix on OpenStreetMap". To add a spot, open [openstreetmap.org/edit](https://www.openstreetmap.org/edit) and move the map to where the spot is.
 3. The editor is called iD. To add a spot, choose "Point" or "Area", then search for the "Motorcycle Parking" preset.
 4. Fill in what you know. Useful details and their tag names:
    - Number of spaces: `capacity`

@@ -30,12 +30,6 @@ function el(tag, text, attrs = {}) {
   return e;
 }
 
-function yesNo(v) {
-  if (v === "yes") return "yes";
-  if (v === "no") return "no";
-  return v;
-}
-
 // Features saved before "kind" existed are motorcycle parking.
 const isCarPark = (f) => f.properties.kind === "car_park";
 
@@ -49,41 +43,79 @@ function motorcycleCharge(tags) {
   return zero.test(c) ? "free" : "paid";
 }
 
+// What a motorcycle pays, as {text, known}. known is false where nobody recorded it, so the popup
+// shows that muted instead of bold.
+function costLine(t, carPark) {
+  const moto = motorcycleCharge(t);
+  if (moto === "free") return { text: carPark && t.fee === "yes" ? "Free for motorcycles (cars pay)" : "Free for motorcycles", known: true };
+  if (moto === "paid") return { text: `Motorcycles pay: ${t["charge:motorcycle"]}`, known: true };
+  // A car park's fee tag is about cars, so it says nothing about what motorcycles pay.
+  if (carPark) return { text: t.fee === "yes" ? "Cars pay; cost for motorcycles not recorded" : "Cost for motorcycles: not recorded", known: false };
+  if (t.fee === "no") return { text: "Free", known: true };
+  if (t.fee === "yes") return { text: "Fee: yes" + (t.charge ? ` (${t.charge})` : ""), known: true };
+  if (t.fee) return { text: `Fee: ${t.fee}`, known: true };
+  return null;
+}
+
+const sentence = (v) => {
+  const s = String(v).replace(/_/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+const ACCESS = { customers: "Customers only", private: "Private", no: "No public access" };
+
+// The short facts that go on one line, joined with " \u00b7 ". Car capacity is left out: it counts
+// cars, not motorcycle spaces.
+function detailParts(t, carPark) {
+  const parts = [];
+  if (t.covered === "yes" || (!t.covered && t.shelter === "yes")) parts.push("Covered");
+  if (t.motorcycle_parking) parts.push(t.motorcycle_parking === "wall_loops" ? "Wall loops" : sentence(t.motorcycle_parking));
+  if (t.access && t.access !== "yes") parts.push(ACCESS[t.access] || sentence(t.access));
+  if (!carPark && t.capacity) parts.push(`${t.capacity} ${t.capacity === "1" ? "space" : "spaces"}`);
+  return parts;
+}
+
+// Opening hours are shown as written: OSM syntax such as "Mo-Fr 08:00-18:00" is readable enough
+// and a parser would be more code than this page needs.
+const hoursText = (t) => (t.opening_hours ? "Open " + t.opening_hours : null);
+
+// The phone's own maps app should open. Apple devices: Apple Maps (iPadOS reports a Mac user
+// agent, so every Mac gets it too). Elsewhere the Google Maps link opens the app on Android and
+// the website on desktop.
+function directionsUrl(lat, lon) {
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) || /^(Mac|iP)/.test(navigator.platform || "");
+  const to = `${lat.toFixed(6)},${lon.toFixed(6)}`;
+  return apple ? `https://maps.apple.com/?daddr=${to}` : `https://www.google.com/maps/dir/?api=1&destination=${to}`;
+}
+
 function popupFor(feature) {
   const p = feature.properties;
   const t = p.tags || {};
   const carPark = isCarPark(feature);
   const box = el("div");
   box.appendChild(el("h2", t.name || (carPark ? "Car park" : "Motorcycle parking")));
-  const line = (text) => box.appendChild(el("p", text));
-  if (carPark) line("Car park \u2014 motorcycles allowed, shared with cars");
-  if (t.capacity) line(carPark ? `Car spaces: ${t.capacity}` : `Spaces: ${t.capacity}`);
-  if (t.covered) line(`Covered: ${yesNo(t.covered)}`);
-  else if (t.shelter) line(`Covered: ${yesNo(t.shelter)}`);
-  const moto = motorcycleCharge(t);
-  if (moto === "free") line(carPark && t.fee === "yes" ? "Free for motorcycles (cars pay)" : "Free for motorcycles");
-  else if (moto === "paid") line(`Motorcycles pay: ${t["charge:motorcycle"]}`);
-  // A car park's fee tag is about cars, so it says nothing about what motorcycles pay.
-  else if (carPark) line(t.fee === "yes" ? "Cars pay; cost for motorcycles not recorded" : "Cost for motorcycles: not recorded");
-  else if (t.fee === "no") line("Free");
-  else if (t.fee === "yes") line("Fee: yes" + (t.charge ? ` (${t.charge})` : ""));
-  else if (t.fee) line(`Fee: ${t.fee}`);
-  if (t.motorcycle_parking) line(`Stands/rails: ${t.motorcycle_parking.replace(/_/g, " ")}`);
-  if (t.access && t.access !== "yes") line(`Access: ${t.access}`);
+  const line = (text, cls) => box.appendChild(el("p", text, cls ? { class: cls } : {}));
+  if (carPark) line("Car park", "sub");
+  // Cost first: it is what a rider decides on. Bold when known, muted when nobody recorded it.
+  const cost = costLine(t, carPark);
+  if (cost) line(cost.text, cost.known ? "cost" : "cost unknown");
+  const details = detailParts(t, carPark);
+  const hours = hoursText(t);
+  if (details.length) line(details.join(" \u00b7 "));
+  if (hours) line(hours);
   // Car park notes are mostly the car tariff ("Daytime charges 05:00-18:30, ..."). Where
   // motorcycles park free that is noise, so a note about charges shows only when they may pay.
+  const moto = motorcycleCharge(t);
   const freeForBikes = moto === "free" || (!moto && !carPark && t.fee === "no");
   const aboutCharges = /\b(charges?|fees?|tariffs?|pay|paid|payment|tickets?)\b/i;
-  if (t.note && !(freeForBikes && aboutCharges.test(t.note))) line(`Note: ${t.note}`);
-  if (t.description) line(t.description);
+  if (t.note && !(freeForBikes && aboutCharges.test(t.note))) line(t.note, "text");
+  if (t.description) line(t.description, "text");
   const [lon, lat] = p.center;
-  const actions = box.appendChild(el("p", null, { class: "actions" }));
-  const link = (text, href) => {
-    actions.appendChild(el("a", text, { href, target: "_blank", rel: "noopener" }));
+  const actions = box.appendChild(el("div", null, { class: "actions" }));
+  const link = (text, href, cls) => {
+    actions.appendChild(el("a", text, { href, target: "_blank", rel: "noopener", class: cls }));
   };
-  link("View on OpenStreetMap", `https://www.openstreetmap.org/${p.osm_type}/${p.osm_id}`);
-  link("Edit", `https://www.openstreetmap.org/edit?${p.osm_type}=${p.osm_id}`);
-  link("Directions", `https://www.openstreetmap.org/directions?to=${lat.toFixed(6)},${lon.toFixed(6)}`);
+  link("Directions", directionsUrl(lat, lon), "directions");
+  link("Fix on OpenStreetMap", `https://www.openstreetmap.org/edit?${p.osm_type}=${p.osm_id}`, "fix");
   return box;
 }
 
