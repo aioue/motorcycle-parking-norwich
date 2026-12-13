@@ -2,9 +2,9 @@
   "type": "FeatureCollection",
   "relation_id": 172506,
   "tag_filter": "[\"amenity\"=\"motorcycle_parking\"] + [\"amenity\"=\"parking\"][\"motorcycle\"=\"yes\"]",
-  "osm_timestamp": "2026-12-13T09:26:29Z",
+  "osm_timestamp": "2026-12-13T09:39:48Z",
   "source": "overpass",
-  "source_url": "https://overpass.atownsend.org.uk/api/interpreter",
+  "source_url": "https://overpass-api.de/api/interpreter",
   "features": [
     {
       "type": "Feature",
@@ -1364,7 +1364,7 @@
           "charge:conditional": "7.80 GBP @ (stay > 5 hours); 7.40 GBP @ (stay <= 5 hours); 6.90 GBP @ (stay <= 4 hours); 5.10 GBP @ (stay <= 3 hours); 3.30 GBP @ (stay <= 2 hours); 2.30 GBP @ (stay <= 1 hour); 3.40 GBP @ (18:30-05:00)",
           "charge:motorcycle": "0 GBP",
           "covered": "yes",
-          "description": "Parking in on the ground floor",
+          "description": "Parking on the ground floor",
           "fee": "yes",
           "layer": "-1",
           "motorcycle": "yes",
