@@ -2,9 +2,9 @@
   "type": "FeatureCollection",
   "relation_id": 172506,
   "tag_filter": "[\"amenity\"=\"motorcycle_parking\"] + [\"amenity\"=\"parking\"][\"motorcycle\"=\"yes\"]",
-  "osm_timestamp": "2026-12-12T17:56:25Z",
+  "osm_timestamp": "2026-12-13T09:26:29Z",
   "source": "overpass",
-  "source_url": "https://overpass-api.de/api/interpreter",
+  "source_url": "https://overpass.atownsend.org.uk/api/interpreter",
   "features": [
     {
       "type": "Feature",
@@ -185,7 +185,7 @@
           "fee": "no",
           "name": "Riverside Car Park",
           "note": "Motorcycles can park for free inside, to the left of the exit barrier in the multi-story carpark.",
-          "source": "https://riversidenorwich.co.uk/your-visit/getting-here"
+          "source": "https://www.riversidenorwich.co.uk/en/plan-my-visit/parking"
         },
         "center": [
           1.3059657,
@@ -613,7 +613,9 @@
           "fee": "yes",
           "motorcycle": "yes",
           "name": "Eaton Park (West)",
-          "note": "Charges apply Monday to Sunday 09:00-21:00, not on Christmas Day. Contactless payment only.",
+          "note": "Open, and charged, Monday to Sunday 09:00-21:00; closed on Christmas Day. Contactless payment only.",
+          "opening_hours": "Mo-Su 09:00-21:00; Dec 25 off",
+          "operator": "Norwich City Council",
           "parking": "surface",
           "payment:cash": "no",
           "payment:contactless": "yes",
@@ -699,7 +701,9 @@
           "fee": "yes",
           "motorcycle": "yes",
           "name": "Eaton Park (East)",
-          "note": "Charges apply Monday to Sunday 09:00-21:00, not on Christmas Day. Contactless payment only.",
+          "note": "Open, and charged, Monday to Sunday 09:00-21:00; closed on Christmas Day. Contactless payment only.",
+          "opening_hours": "Mo-Su 09:00-21:00; Dec 25 off",
+          "operator": "Norwich City Council",
           "parking": "surface",
           "source:charge": "https://www.norwich.gov.uk/parking/find-car-parking-norwich/eaton-park-car-parks",
           "source:motorcycle": "https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich",
