@@ -54,7 +54,8 @@ function costLine(t, carPark) {
   if (t.fee === "no") return { text: "Free", known: true };
   if (t.fee === "yes") return { text: "Fee: yes" + (t.charge ? ` (${t.charge})` : ""), known: true };
   if (t.fee) return { text: `Fee: ${t.fee}`, known: true };
-  return null;
+  // Same as the list's "?": say it is unknown rather than leave the rider guessing.
+  return { text: "Cost not recorded", known: false };
 }
 
 const sentence = (v) => {
@@ -97,7 +98,7 @@ function popupFor(feature) {
   if (carPark) line("Car park", "sub");
   // Cost first: it is what a rider decides on. Bold when known, muted when nobody recorded it.
   const cost = costLine(t, carPark);
-  if (cost) line(cost.text, cost.known ? "cost" : "cost unknown");
+  line(cost.text, cost.known ? "cost" : "cost unknown");
   const details = detailParts(t, carPark);
   const hours = hoursText(t);
   if (details.length) line(details.join(" \u00b7 "));
