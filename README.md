@@ -21,7 +21,7 @@ Map data is © OpenStreetMap contributors, available under the [Open Database Li
 ## Fix a mistake or add a missing spot
 
 1. Make a free account at [openstreetmap.org](https://www.openstreetmap.org/user/new).
-2. To fix a spot, tap it on the map, then tap "Edit". To add a spot, tap "OpenStreetMap" in the title box. The editor opens where the map was looking.
+2. To fix a spot, tap it on the map, then tap "Edit". To add a spot, open [openstreetmap.org/edit](https://www.openstreetmap.org/edit) and move the map to where the spot is.
 3. The editor is called iD. To add a spot, choose "Point" or "Area", then search for the "Motorcycle Parking" preset.
 4. Fill in what you know. Useful details and their tag names:
    - Number of spaces: `capacity`
@@ -94,4 +94,4 @@ Then open http://localhost:8000. Opening `index.html` directly from disk does no
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). Leaflet has its own licence in `vendor/leaflet/LICENSE`. The GitHub mark in the title box is from [Primer Octicons](https://primer.style/octicons/) (MIT), and the small motorcycle icon in the list is the "motorbike" icon from [Tabler Icons](https://tabler.io/icons) (MIT, Copyright (c) 2020-2026 Paweł Kuna). `assets/osm-favicon-32.png` is the OpenStreetMap logo, a trademark of the OpenStreetMap Foundation, used only to link to OpenStreetMap. The map data is not MIT. It is © OpenStreetMap contributors and available under the ODbL.
+The code is under the [MIT licence](LICENSE). Leaflet has its own licence in `vendor/leaflet/LICENSE`. The GitHub mark in the title box is from [Primer Octicons](https://primer.style/octicons/) (MIT), and the small motorcycle icon in the list is the "motorbike" icon from [Tabler Icons](https://tabler.io/icons) (MIT, Copyright (c) 2020-2026 Paweł Kuna). The map data is not MIT. It is © OpenStreetMap contributors and available under the ODbL.

@@ -12,7 +12,7 @@ body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; 
 }
 #panel > * { pointer-events: auto; }
 
-/* Title card. Kept small so it covers little of the map on a 375px wide phone. */
+/* Title card. Kept narrow on wider screens so it covers little of the map; full width on phones (below). */
 #card {
   max-width: min(260px, calc(100vw - 80px));
   padding: 6px 10px; box-sizing: border-box;
@@ -83,7 +83,7 @@ body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; 
 .key-car { border-radius: 4px; background: #b4540a; }
 #card a, #info a, .leaflet-popup-content a { color: #0b5cad; }
 
-/* Extra info from config.js. A <details> box: open on wide screens, folded on phones. */
+/* Extra info from config.js. A <details> box: open on desktop, folded on mobile (app.js). */
 #info-body { padding: 0 10px 6px; }
 #info ul { margin: 4px 0 6px; padding-left: 24px; }
 #info p { margin: 6px 0 0; display: flex; gap: 6px; align-items: flex-start; }
@@ -117,4 +117,12 @@ body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; 
   position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 1000;
   background: rgba(0, 0, 0, 0.8); color: #fff; padding: 6px 12px; border-radius: 6px;
   font-size: 13px; max-width: 80vw; display: none;
+}
+
+/* Phones: the title box spans the screen. The panel widens with it, so the list and info boxes
+   keep their own 300px cap here. Last in the file so it wins over the rules above. */
+@media (max-width: 600px) {
+  #panel { width: calc(100vw - 16px); }
+  #card { max-width: none; width: 100%; }
+  #list, #info { width: min(300px, 100%); }
 }

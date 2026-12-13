@@ -6,7 +6,6 @@ document.title = config.title;
 document.getElementById("title").textContent = config.title;
 document.getElementById("about-link").href = config.repoUrl + "#readme";
 const statusEl = document.getElementById("status");
-const addLink = document.getElementById("add-link");
 
 const map = L.map("map", { zoomControl: false }).setView(config.fallbackCenter, config.fallbackZoom);
 // Zoom buttons sit bottom right so the title card has the top left to itself.
@@ -15,15 +14,6 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
-
-// The "OpenStreetMap" link opens the OSM editor at the spot the map is showing, to add a missing spot.
-function updateAddLink() {
-  const c = map.getCenter();
-  const z = Math.max(16, Math.min(19, map.getZoom()));
-  addLink.href = `https://www.openstreetmap.org/edit#map=${z}/${c.lat.toFixed(5)}/${c.lng.toFixed(5)}`;
-}
-map.on("moveend", updateAddLink);
-updateAddLink();
 
 // ---- Features ----
 let shown = null; // the FeatureCollection on the map, for the list
@@ -80,7 +70,11 @@ function popupFor(feature) {
   else if (t.fee) line(`Fee: ${t.fee}`);
   if (t.motorcycle_parking) line(`Stands/rails: ${t.motorcycle_parking.replace(/_/g, " ")}`);
   if (t.access && t.access !== "yes") line(`Access: ${t.access}`);
-  if (t.note) line(`Note: ${t.note}`);
+  // Car park notes are mostly the car tariff ("Daytime charges 05:00-18:30, ..."). Where
+  // motorcycles park free that is noise, so a note about charges shows only when they may pay.
+  const freeForBikes = moto === "free" || (!moto && !carPark && t.fee === "no");
+  const aboutCharges = /\b(charges?|fees?|tariffs?|pay|paid|payment|tickets?)\b/i;
+  if (t.note && !(freeForBikes && aboutCharges.test(t.note))) line(`Note: ${t.note}`);
   if (t.description) line(t.description);
   const [lon, lat] = p.center;
   const actions = box.appendChild(el("p", null, { class: "actions" }));
@@ -138,12 +132,13 @@ function show(geojson) {
 }
 
 // ---- List of the spots in view ----
-// Sits under the title card, in the #panel column. Open by default on wide screens; on phones it starts folded
-// so it does not hide the map, and folds again after a row is tapped.
+// Sits under the title card, in the #panel column. Open by default on desktop; on phones and tablets it
+// starts folded so it does not hide the map, and folds again after a row is tapped. A touch screen counts
+// as mobile whatever its width, because a phone held sideways is wider than 600px.
 const listEl = document.getElementById("list");
 const listToggle = document.getElementById("list-toggle");
 const listBody = listEl.querySelector("tbody");
-const narrow = window.matchMedia("(max-width: 600px)");
+const narrow = window.matchMedia("(max-width: 600px), (pointer: coarse)");
 let listOpen = !narrow.matches;
 listEl.classList.toggle("collapsed", !listOpen);
 listToggle.setAttribute("aria-expanded", String(listOpen)); // drives the arrow too
@@ -258,7 +253,7 @@ const infoEl = document.getElementById("info");
 if (config.info && config.info.summary) {
   infoEl.querySelector("summary").innerHTML = withIcons(config.info.summary);
   document.getElementById("info-body").innerHTML = withIcons(config.info.body || "");
-  infoEl.open = !narrow.matches; // folded on phones, like the list
+  infoEl.open = !narrow.matches; // folded on mobile, like the list
   infoEl.hidden = false;
   L.DomEvent.disableClickPropagation(infoEl);
   L.DomEvent.disableScrollPropagation(infoEl);
