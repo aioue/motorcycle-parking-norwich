@@ -1,6 +1,9 @@
 # Keeps data/parking.geojson, the copy of OpenStreetMap data that the page shows, up to date.
-# The page does not query Overpass itself. This job does, once an hour, and the page reads
-# the file it saves.
+# The page does not query Overpass itself. This job does, and the page reads the file it saves.
+#
+# It runs once a day, but only fetches on some days: every day while the spots keep changing,
+# then every 2, 4 and finally 7 days the longer they stay the same (scripts/schedule.mjs). A
+# change takes it back to every day. "Run workflow" by hand always fetches.
 #
 # Data source: the Overpass servers in config.js, one after another. If all of them fail,
 # scripts/fetch-data.mjs exits with code 3 and this job installs osmium-tool and uses the
@@ -14,7 +17,7 @@ name: refresh data
 
 on:
   schedule:
-    - cron: "17 * * * *" # hourly at :17. An odd minute, because many schedules fire on the hour and start late.
+    - cron: "17 4 * * *" # daily at 04:17 UTC: an odd minute, because many schedules fire on the hour and start late.
       # If scheduled runs never appear, push any change to this file: GitHub re-reads the schedule on push.
   workflow_dispatch:
     inputs:
@@ -48,6 +51,9 @@ jobs:
       - name: Fetch data
         env:
           DATA_SOURCE: ${{ inputs.source }} # empty on scheduled runs, which means auto
+          # "true" only for the daily schedule: lets the script skip days (back-off). Runs started
+          # by hand always fetch.
+          SCHEDULED_RUN: ${{ github.event_name == 'schedule' }}
         run: |
           # Exit codes: 0 written or unchanged, 2 refused (zero results), 3 every Overpass
           # server failed, 1 anything else. Only 3 is retried, with the extract.

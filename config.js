@@ -74,7 +74,7 @@ export default {
   },
 
   // Home of this project: the "About / add a spot" link, and the name the data job gives
-  // the Overpass servers. Leave it null: the hourly job fills in the GitHub repository it
+  // the Overpass servers. Leave it null: the data job fills in the GitHub repository it
   // runs in, so a copy links to its own repository, not to this one. Set a URL only to
   // point the link somewhere else.
   repoUrl: null,
