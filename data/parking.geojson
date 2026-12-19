@@ -2,9 +2,10 @@
   "type": "FeatureCollection",
   "relation_id": 172506,
   "tag_filter": "[\"amenity\"=\"motorcycle_parking\"] + [\"amenity\"=\"parking\"][\"motorcycle\"=\"yes\"]",
-  "osm_timestamp": "2026-12-13T09:39:48Z",
+  "repo_url": "https://github.com/aioue/motorcycle-parking-norwich",
+  "osm_timestamp": "2026-12-19T19:31:04Z",
   "source": "overpass",
-  "source_url": "https://overpass-api.de/api/interpreter",
+  "source_url": "https://overpass.atownsend.org.uk/api/interpreter",
   "features": [
     {
       "type": "Feature",
