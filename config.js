@@ -73,6 +73,9 @@ export default {
       <p>🅿️ <span>Parking is free in <a href="https://www.norwich.gov.uk/parking/find-car-parking-norwich" target="_blank" rel="noopener">Council pay and display car parks</a>.</span></p>`,
   },
 
-  // Home of this project. Used by the "About / add a spot" link.
-  repoUrl: "https://github.com/aioue/motorcycle-parking-norwich",
+  // Home of this project: the "About / add a spot" link, and the name the data job gives
+  // the Overpass servers. Leave it null: the hourly job fills in the GitHub repository it
+  // runs in, so a copy links to its own repository, not to this one. Set a URL only to
+  // point the link somewhere else.
+  repoUrl: null,
 };

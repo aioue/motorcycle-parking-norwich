@@ -38,9 +38,18 @@ try {
 }
 
 const log = (m) => console.error(m);
+// The repository this copy lives in. config.repoUrl wins when set. Otherwise GitHub Actions
+// names the repository the job runs in (GITHUB_REPOSITORY), so a copy made from this one
+// links to itself without editing anything. Saved in the data file as repo_url, where the
+// page reads it for the About link. Null on a local run with no repoUrl.
+const repoUrl =
+  config.repoUrl ||
+  (process.env.GITHUB_REPOSITORY
+    ? `${process.env.GITHUB_SERVER_URL || "https://github.com"}/${process.env.GITHUB_REPOSITORY}`
+    : null);
 // overpass-api.de answers "permanently banned" to Node's default User-Agent ("node"),
 // checked 2026-12-12. A User-Agent that names the project gets normal answers.
-const userAgent = `osm-parking-map (+${config.repoUrl})`;
+const userAgent = repoUrl ? `osm-parking-map (+${repoUrl})` : "osm-parking-map";
 const wantExtract = process.env.DATA_SOURCE === "extract";
 
 let result;
@@ -102,13 +111,16 @@ const newTime = Date.parse(geojson.osm_timestamp ?? "");
 // The Geofabrik download can be up to a day behind Overpass. When Overpass is down for an
 // hour, do not swap a newer saved copy for older extract data (it would flip back an hour
 // later). An extract with no date cannot be shown to be newer, so it is not used over data.
-if (source === "extract" && sameArea && existing?.features?.length > 0 &&
+// A different repo_url (a new copy, or repoUrl changed) always gets written, so the About link
+// moves to the right repository on the first run even when the spots are the same.
+const sameRepo = (existing?.repo_url ?? null) === repoUrl;
+if (source === "extract" && sameArea && sameRepo && existing?.features?.length > 0 &&
     (isNaN(newTime) || (!isNaN(savedTime) && newTime <= savedTime))) {
   console.log(`Keeping the saved copy: it is newer than the extract (${existing.osm_timestamp} vs ${geojson.osm_timestamp})`);
   process.exit(0);
 }
 const stale = !isNaN(newTime) && (isNaN(savedTime) || (newTime > savedTime && Date.now() - savedTime > WEEK_MS));
-if (sameArea && !stale && JSON.stringify(existing.features) === JSON.stringify(geojson.features)) {
+if (sameArea && sameRepo && !stale && JSON.stringify(existing.features) === JSON.stringify(geojson.features)) {
   console.log(`No change: ${geojson.features.length} features, same as the saved copy (from ${endpoint})`);
   process.exit(0);
 }
@@ -117,6 +129,7 @@ const out = {
   type: "FeatureCollection",
   relation_id: config.relationId,
   tag_filter: filterKey(config), // tagFilter, then " + carParkFilter" when set
+  repo_url: repoUrl, // the page's About link; see repoUrl above
   osm_timestamp: geojson.osm_timestamp,
   source, // "overpass" or "extract". The page does not care which.
   source_url: endpoint,

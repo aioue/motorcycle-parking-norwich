@@ -4,7 +4,14 @@ const L = window.L; // Leaflet, loaded by a plain script tag from vendor/leaflet
 
 document.title = config.title;
 document.getElementById("title").textContent = config.title;
-document.getElementById("about-link").href = config.repoUrl + "#readme";
+// The About link goes to this copy's own repository: config.repoUrl if set, otherwise the
+// repo_url the data job saved (scripts/fetch-data.mjs). Hidden until one is known.
+const aboutLink = document.getElementById("about-link");
+function setAbout(url) {
+  aboutLink.hidden = !url;
+  if (url) aboutLink.href = url + "#readme";
+}
+setAbout(config.repoUrl);
 const statusEl = document.getElementById("status");
 
 const map = L.map("map", { zoomControl: false }).setView(config.fallbackCenter, config.fallbackZoom);
@@ -301,6 +308,7 @@ try {
   if (!res.ok) throw new Error("HTTP " + res.status);
   const snap = await res.json();
   if (!Array.isArray(snap.features)) throw new Error("no features list");
+  if (!config.repoUrl) setAbout(snap.repo_url);
   show(snap);
 } catch (err) {
   console.warn("Could not load data/parking.geojson:", err.message);
