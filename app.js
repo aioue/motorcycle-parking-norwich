@@ -190,6 +190,13 @@ function setListOpen(open) {
   updateList();
 }
 document.getElementById("legend").hidden = !config.carParkFilter;
+// Same words as scripts/apply-config.mjs writes into index.html, set here too so an edit to
+// config.js shows before the next workflow run.
+if (config.labels) {
+  document.getElementById("legend-main").textContent = config.labels.main;
+  document.getElementById("legend-shared").textContent = config.labels.shared;
+  document.getElementById("map").setAttribute("aria-label", "Map of " + config.labels.main.toLowerCase());
+}
 listToggle.addEventListener("click", () => setListOpen(!listOpen));
 L.DomEvent.disableClickPropagation(listEl);
 L.DomEvent.disableScrollPropagation(listEl);
@@ -290,7 +297,10 @@ const ICONS = {
 };
 const withIcons = (html) => html.replace(/:(info|clock):/g, (_, k) => ICONS[k]);
 const infoEl = document.getElementById("info");
-if (config.info && config.info.summary) {
+// forRelationId (when set) ties the box to one place, so a copy for another place does not
+// show Norwich's council rules before someone rewrites them.
+const infoForHere = config.info && (config.info.forRelationId == null || config.info.forRelationId === config.relationId);
+if (infoForHere && config.info.summary) {
   infoEl.querySelector("summary").innerHTML = withIcons(config.info.summary);
   document.getElementById("info-body").innerHTML = withIcons(config.info.body || "");
   infoEl.open = !narrow.matches; // folded on mobile, like the list

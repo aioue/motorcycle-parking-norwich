@@ -1,0 +1,62 @@
+# "Set up my map": fills in config.js for a town or city (scripts/setup.mjs), copies the new
+# title and description into index.html (scripts/apply-config.mjs), commits both, then starts
+# "refresh data" to fetch the place's parking. Run it from the Actions tab of your copy.
+# Any failure fails the run, and GitHub emails whoever started it.
+name: set up my map
+
+on:
+  workflow_dispatch:
+    inputs:
+      place:
+        description: "Town or city, for example: Cambridge, England"
+        required: false
+      relation_id:
+        description: "Only if the name finds the wrong place: the OpenStreetMap relation id"
+        required: false
+      title:
+        description: "Optional: your own title (default: Motorcycle parking in <place>)"
+        required: false
+
+# Shares the refresh job's group: the two never push at the same time, and the refresh this
+# job starts waits until this one has pushed.
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write # commit config.js and index.html
+  actions: write # start "refresh data" (a push made with this job's token starts no workflows)
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26 # current active LTS (nodejs.org, 2026-12-12)
+      - name: Fill in config.js
+        env: # inputs go through the environment, never into the script text
+          PLACE: ${{ inputs.place }}
+          RELATION_ID: ${{ inputs.relation_id }}
+          TITLE: ${{ inputs.title }}
+        run: node scripts/setup.mjs
+      - name: Copy the words into index.html
+        run: node scripts/apply-config.mjs
+      - name: Commit
+        env:
+          PLACE: ${{ inputs.place || inputs.relation_id }}
+        run: |
+          if git diff --quiet -- config.js index.html; then
+            echo "config.js is already set up for this place."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config.js index.html
+          git commit -m "Set up the map for $PLACE"
+          git push
+      - name: Fetch the data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh-data.yml --ref "$GITHUB_REF_NAME"

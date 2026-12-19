@@ -30,11 +30,11 @@
     </div>
     <!-- Marker key. Shown only when config.carParkFilter is set (see app.js). -->
     <div id="legend" hidden>
-      <span><i class="key key-moto">6</i> Motorcycle parking</span>
-      <span><i class="key key-car">P</i> Car park, motorcycles allowed</span>
+      <span><i class="key key-moto">6</i> <span id="legend-main">Motorcycle parking</span></span>
+      <span><i class="key key-car">P</i> <span id="legend-shared">Car park, motorcycles allowed</span></span>
     </div>
   </div>
-  <!-- Filled from config.js (info); hidden when that is empty. -->
+  <!-- Filled from config.js (info); hidden when that is empty or for another place. -->
   <details id="info" hidden>
     <summary class="box-head"></summary>
     <div id="info-body"></div>

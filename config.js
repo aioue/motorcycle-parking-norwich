@@ -1,7 +1,20 @@
 // The one file to edit when you make a map for another place or another kind of thing.
+// The "set up my map" workflow fills in the place for you (.github/workflows/setup.yml).
+// The page's title, description and legend in index.html are copied from here by
+// scripts/apply-config.mjs, which both workflows run: edit them here, not in index.html.
 export default {
   // Page title and the heading on the map.
   title: "Motorcycle parking in Norwich",
+
+  // One sentence about the page, shown by search engines and in link previews.
+  description: "Map of motorcycle parking in Norwich, UK, from OpenStreetMap. Anyone can fix or add a spot.",
+
+  // Words in the marker key under the list: main is a tagFilter place, shared a carParkFilter
+  // place. Also the map's label for screen readers ("Map of " + main, in lower case).
+  labels: {
+    main: "Motorcycle parking",
+    shared: "Car park, motorcycles allowed",
+  },
 
   // Name of the place, shown in the saved-copy notes. Plain text only.
   placeName: "Norwich",
@@ -60,8 +73,18 @@ export default {
   // Optional box under the list, for local rules OpenStreetMap does not hold.
   // HTML is allowed. :info: and :clock: become small icons. Set info: null to hide the box.
   // summary is the line shown when the box is folded (it starts folded on phones).
+  //
+  // What to put in it for your place: the local council's rules for motorcycles, with a link
+  // to their page. For example: can motorcycles park free in pay-and-display bays, permit bays
+  // or limited-waiting bays? Are there time limits? Do council car parks charge motorcycles?
+  // Search for "<your council> motorcycle parking".
+  //
+  // forRelationId ties the box to one place: the page shows it only while relationId above has
+  // this value. So a copy for another place never shows Norwich's rules, even if nobody edits
+  // this; the set-up workflow also replaces the whole box with info: null.
   // Source for Norwich: https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich
   info: {
+    forRelationId: 172506,
     // A link in summary opens the page; clicking anywhere else on the line folds the box.
     summary: ':info: <span>You can also park for <a href="https://www.norwich.gov.uk/parking/other-parking-0/where-park-your-motorcycle-norwich" target="_blank" rel="noopener">free</a> in:</span>',
     body: `<ul>

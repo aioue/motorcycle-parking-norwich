@@ -13,6 +13,15 @@
 # The file is rewritten when the spots change, and at least once a week (the date shown on
 # the page stays within a week). That weekly commit also stops GitHub from turning off this
 # schedule: it does that after 60 days without repository activity.
+#
+# A failed sync fails the run: every Overpass server and the Geofabrik download failed, a
+# server sent zero places where the saved copy has some (refused, exit 2), or the push failed.
+# GitHub then emails the repository owner (for the schedule: whoever last changed the cron
+# line, which in a copy made from the template is the copy's owner). Overpass being down while
+# the Geofabrik download works is not a failure: the map stays at most a day behind.
+#
+# It also copies the title, description and marker key from config.js into index.html
+# (scripts/apply-config.mjs), so an edit to config.js reaches link previews too.
 name: refresh data
 
 on:
@@ -61,18 +70,24 @@ jobs:
           node scripts/fetch-data.mjs || code=$?
           if [ "$code" -eq 3 ]; then
             sudo apt-get update && sudo apt-get install -y osmium-tool
-            DATA_SOURCE=extract node scripts/fetch-data.mjs
-          elif [ "$code" -ne 0 ]; then
+            code=0
+            DATA_SOURCE=extract node scripts/fetch-data.mjs || code=$?
+          fi
+          if [ "$code" -ne 0 ]; then
+            # ::error:: puts the reason at the top of the run page and in GitHub's email.
+            echo "::error title=Sync failed::Could not update the map data (exit code $code). The log above says why."
             exit "$code"
           fi
+      - name: Copy the words from config.js into index.html
+        run: node scripts/apply-config.mjs
       - name: Commit if changed
         run: |
-          if git diff --quiet -- data/parking.geojson; then
+          if git diff --quiet -- data/parking.geojson index.html; then
             echo "No change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/parking.geojson
+          git add data/parking.geojson index.html
           git commit -m "Update parking data from OpenStreetMap"
           git push
